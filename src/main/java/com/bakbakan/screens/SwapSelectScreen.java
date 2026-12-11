@@ -8,6 +8,7 @@ import com.bakbakan.events.GameEventBus;
 import com.bakbakan.events.ScreenChangeEvent;
 import com.bakbakan.events.SoundRequestEvent;
 import com.bakbakan.ui.BackdropArt;
+import com.bakbakan.ui.PixelRenderer;
 import com.bakbakan.util.GameConfig;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -47,6 +48,7 @@ public class SwapSelectScreen implements Screen {
     private final SpriteProvider sprites;
     private final StackPane root;
     private final Canvas canvas;
+    private final PixelRenderer pixels = new PixelRenderer();
     private final List<Integer> chosen = new ArrayList<>();
 
     private int highlighted;
@@ -91,7 +93,8 @@ public class SwapSelectScreen implements Screen {
 
     @Override
     public void render() {
-        GraphicsContext gc = canvas.getGraphicsContext2D();
+        GraphicsContext out = canvas.getGraphicsContext2D();
+        GraphicsContext gc = pixels.begin();
         drawBackdrop(gc);
 
         gc.setTextAlign(TextAlignment.CENTER);
@@ -122,6 +125,8 @@ public class SwapSelectScreen implements Screen {
         gc.setFont(Font.font("Segoe UI", FontWeight.NORMAL, 12));
         gc.fillText("Left/Right browse   |   Space pick   |   Enter start   |   Esc back",
                 GameConfig.WIDTH / 2.0, 712);
+
+        pixels.end(out);
     }
 
     private void drawBackdrop(GraphicsContext gc) {

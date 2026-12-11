@@ -4,6 +4,7 @@ import com.bakbakan.assets.AssetManager;
 import com.bakbakan.events.GameEventBus;
 import com.bakbakan.events.ScreenChangeEvent;
 import com.bakbakan.events.SoundRequestEvent;
+import com.bakbakan.ui.PixelRenderer;
 import com.bakbakan.util.GameConfig;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -25,6 +26,7 @@ public class LoadingScreen implements Screen {
     private final GameEventBus bus;
     private final StackPane root;
     private final Canvas canvas;
+    private final PixelRenderer pixels = new PixelRenderer();
 
     private double elapsed;
     private boolean navigated;
@@ -72,7 +74,8 @@ public class LoadingScreen implements Screen {
 
     @Override
     public void render() {
-        GraphicsContext gc = canvas.getGraphicsContext2D();
+        GraphicsContext out = canvas.getGraphicsContext2D();
+        GraphicsContext gc = pixels.begin();
 
         gc.setFill(new LinearGradient(0, 0, 0, 1, true, CycleMethod.NO_CYCLE,
                 new Stop(0, Color.web("#0c1630")),
@@ -121,6 +124,8 @@ public class LoadingScreen implements Screen {
         gc.setFont(Font.font("Segoe UI", FontWeight.NORMAL, 13));
         gc.fillText("Missing sprites and audio are replaced automatically. No downloads required.",
                 GameConfig.WIDTH / 2.0, 620);
+
+        pixels.end(out);
     }
 
     private String dots() {

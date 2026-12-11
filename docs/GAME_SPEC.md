@@ -4,9 +4,11 @@
 - Single player 1v1 fighting game vs CPU. Theme: Philippine national heroes. 5 rounds. Cartoon, family-friendly: no dismemberment or gore; damage and R specials use stylized blood splatter with droplets, streaks, and ground stains. Respectful portrayal of heroes.
 - All in-game text, labels, cinematics, and result messages are in standard English.
 - Window 1280x720, Canvas-based rendering, AnimationTimer game loop with delta time (cap dt at 0.05s).
+- Every screen renders through PixelRenderer into a low-resolution buffer (PIXEL_SCALE 2) and upscales with nearest-neighbour sampling for a pixel-art look; drawing and mouse coordinates stay in the normal 1280x720 space.
 
 2. SCREENS / FLOW
-Loading -> Main Menu (Play, Quit) -> Hero Select (5 heroes, stats preview, mouse + keyboard) -> Swap Select (pick exactly 3 of the same 5 heroes as in-battle swap options) -> Fight -> (Pause overlay) -> Round Win screen ("You Win! Round cleared! Keep the streak alive." then Next Round) / Game Over screen ("You Lose! They got you this time. Get up and run it back!" with Continue = restart from Round 1, and Main Menu) / Final Victory screen after beating Round 5 ("Victory! Boss defeated! Your hero's legend is complete.").
+Loading -> Main Menu (Play, Skin Shop, Quit) -> Hero Select (5 heroes, stats preview, mouse + keyboard) -> Swap Select (pick exactly 3 of the same 5 heroes as in-battle swap options) -> Fight -> (Pause overlay) -> Round Win screen ("You Win! Round cleared! Keep the streak alive." then Next Round) / Game Over screen ("You Lose! They got you this time. Get up and run it back!" with Continue = restart from Round 1, and Main Menu) / Final Victory screen after beating Round 5 ("Victory! Boss defeated! Your hero's legend is complete.").
+Skin Shop is a side screen from the main menu; it never interrupts a run.
 
 3. CONTROLS
 A/D move, Space jump, S duck (hold), J basic attack, K skill (costs mana), L block (hold), R special (needs full special bar), Tab swaps to a random one of the three pre-selected battle heroes (never the current hero) with a 5-second cooldown, Esc or P pause/resume, Enter/mouse for menus.
@@ -61,3 +63,10 @@ FINAL BOSS (put in one easy-to-edit BossData config; historically accurate per s
 - Request scene focus so key input works. Track pressed keys with a Set<KeyCode>.
 - No NullPointerException on missing assets. No stub code that breaks compilation.
 - Every phase must compile and run before you report.
+
+9. SKINS & COINS
+- Coins are a single shared wallet for the whole profile; they are not split per hero.
+- Coins are earned only from the single-player run: clearing Rounds 1-4 gives 20 coins each, and defeating the Round 5 boss gives 200 coins. Losing gives nothing. Coins persist between sessions in the local profile file.
+- The Skin Shop is reachable from the main menu and sells Outfit, Weapon and Boots skins. Every hero has their own separate skin set; a Rizal skin can never be equipped on another hero.
+- Each hero starts with a free default Outfit, Weapon and Boots skin. Alternate skins cost coins, are bought once, and can be equipped freely afterwards.
+- Equipped skins only change the procedural hero palette and weapon colors; they never change stats, moves, hitboxes or game rules.

@@ -4,6 +4,10 @@ import com.bakbakan.combat.CombatConstants;
 import com.bakbakan.entities.Fighter;
 import com.bakbakan.entities.FighterState;
 import com.bakbakan.entities.HeroData;
+import com.bakbakan.entities.PlayerProfile;
+import com.bakbakan.entities.Skin;
+import com.bakbakan.entities.SkinCatalog;
+import com.bakbakan.entities.SkinSlot;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
@@ -104,7 +108,7 @@ public class SpriteProvider {
 
     private Palette paletteFor(HeroData hero, String spriteId) {
         Color accent = Color.web(hero.accentColor());
-        return switch (spriteId) {
+        Palette base = switch (spriteId) {
             case "rizal" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
                     Color.web("#23262d"), Color.web("#e8dcb0"),
                     Color.web("#2f2f36"), Color.web("#191a1f"), accent);
@@ -156,6 +160,21 @@ public class SpriteProvider {
                     Color.web(hero.primaryColor()), accent,
                     Color.web(hero.primaryColor()).darker(), BOOT, accent);
         };
+        if (!SkinCatalog.hasHero(spriteId)) {
+            return base;
+        }
+        PlayerProfile profile = PlayerProfile.get();
+        Skin outfit = profile.equipped(spriteId, SkinSlot.OUTFIT);
+        Skin boots = profile.equipped(spriteId, SkinSlot.BOOTS);
+        Color torso = outfit.isDefault() ? base.torso() : Color.web(outfit.colorA());
+        Color trim = outfit.isDefault() ? base.trim() : Color.web(outfit.colorB());
+        Color trousers = outfit.isDefault()
+                ? base.trousers() : Color.web(outfit.colorC());
+        Color outfitAccent = outfit.isDefault()
+                ? base.accent() : Color.web(outfit.colorD());
+        Color bootColor = boots.isDefault() ? base.boots() : Color.web(boots.colorA());
+        return new Palette(base.skin(), base.skinShadow(), base.hair(),
+                torso, trim, trousers, bootColor, outfitAccent);
     }
 
     private Palette hitPalette(Palette p) {
@@ -1477,50 +1496,57 @@ public class SpriteProvider {
             return;
         }
 
+        Skin weaponSkin = SkinCatalog.hasHero(spriteId)
+                ? PlayerProfile.get().equipped(spriteId, SkinSlot.WEAPON) : null;
+        Color blade = weaponSkin == null ? METAL : Color.web(weaponSkin.colorA());
+        Color grip = weaponSkin == null ? WOOD : Color.web(weaponSkin.colorB());
+        Color weaponAccent = weaponSkin == null
+                ? Color.web(hero.accentColor()) : Color.web(weaponSkin.colorC());
+
         switch (spriteId) {
             case "rizal" -> {
-                gc.setFill(Color.web("#f5f0e1"));
+                gc.setFill(blade);
                 gc.fillRoundRect(-2, -14, 24, 28, 3, 3);
-                gc.setFill(Color.web(hero.accentColor()));
+                gc.setFill(weaponAccent);
                 gc.fillRect(-2, -14, 6, 28);
-                gc.setStroke(Color.web("#b8b0a0"));
+                gc.setStroke(grip);
                 gc.setLineWidth(1);
                 gc.strokeLine(8, -8, 18, -8);
                 gc.strokeLine(8, 0, 18, 0);
                 gc.strokeLine(8, 8, 18, 8);
             }
             case "bonifacio" -> {
-                gc.setFill(METAL);
+                gc.setFill(blade);
                 gc.fillPolygon(
                         new double[]{2, 34, 40, 8},
                         new double[]{-5, -11, 5, 7}, 4);
-                gc.setFill(WOOD);
+                gc.setFill(grip);
                 gc.fillRoundRect(-9, -5, 13, 10, 3, 3);
             }
             case "luna" -> {
-                gc.setStroke(Color.web("#c8a24a"));
+                gc.setStroke(grip);
                 gc.setLineWidth(4);
                 gc.strokeLine(2, -9, 2, 9);
-                gc.setStroke(DARK_METAL);
+                gc.setStroke(weaponAccent);
                 gc.setLineWidth(4);
                 gc.strokeLine(-9, 0, 4, 0);
-                gc.setStroke(METAL);
+                gc.setStroke(blade);
                 gc.setLineWidth(5);
                 gc.strokeLine(2, 0, 60, -3);
             }
             case "mabini" -> {
-                gc.setStroke(WOOD);
+                gc.setStroke(blade);
                 gc.setLineWidth(6);
                 gc.strokeLine(-6, 2, 38, -3);
-                gc.setFill(Color.web("#f0e68c"));
+                gc.setFill(grip);
                 gc.fillOval(34, -9, 9, 9);
             }
             case "lapulapu" -> {
-                gc.setFill(METAL);
+                gc.setFill(blade);
                 gc.fillPolygon(
                         new double[]{2, 52, 60, 10},
                         new double[]{-4, -16, -6, 6}, 4);
-                gc.setFill(WOOD);
+                gc.setFill(grip);
                 gc.fillRoundRect(-10, -5, 14, 10, 3, 3);
             }
             case "spanish_soldier", "american_soldier" -> drawSoldierRifle(gc);

@@ -21,13 +21,13 @@ Screens then request their own music with `SoundRequestEvent`.
 | SpecialUsedEvent | Fighter | Hud | A special was activated; the HUD resets that fighter's special bar. |
 | SkillUsedEvent | Fighter | — | Signals a successful skill activation after mana was spent. Skill SFX is requested separately with `SoundRequestEvent`. |
 | RoundStartEvent | RoundManager | HUD | A new round begins; the HUD resets the timer and round number, then applies the carried health/mana/special values from the sync events. |
-| RoundEndEvent | RoundManager | FightScreen | A round finished; the fight screen freezes combat and requests the matching result screen after a short delay. |
+| RoundEndEvent | RoundManager | FightScreen, CoinService | A round finished; the fight screen freezes combat and requests the matching result screen after a short delay. CoinService awards 20 coins for Rounds 1-4 wins. |
 | TimerTickEvent | RoundManager | HUD | Round timer updated; carries seconds remaining. |
 | TimeOutEvent | RoundManager | HUD, FightScreen | Round timer expired; carries both health values and result. The HUD stops the clock and the fight screen shows "TIME OUT". |
 | FighterDefeatedEvent | CombatSystem | RoundManager | A fighter's health reached zero after a hit; the round manager resolves the KO. |
 | PlayerHeroDownEvent | RoundManager | FightScreen | The player's active hero was KO'd but at least one swap hero still has health; the fight screen automatically swaps in a living teammate. |
 | GameOverEvent | RoundManager | FightScreen | Player lost; the fight screen requests the Game Over screen (Continue restarts Round 1). |
-| VictoryEvent | RoundManager | FightScreen | Player beat Round 5; the fight screen requests the final Victory screen. |
+| VictoryEvent | RoundManager | FightScreen, CoinService | Player beat Round 5; the fight screen requests the final Victory screen and CoinService awards the 200-coin boss bonus. |
 | PauseEvent | FightScreen | FightScreen, AudioManager | Game paused; show the pause overlay, freeze combat/timer/AI, and pause music. |
 | ResumeEvent | FightScreen | FightScreen, AudioManager | Game resumed; hide the pause overlay, continue from the frozen state, and resume music. |
 | ScreenChangeEvent | Screens (request), ScreenManager (notification) | ScreenManager (requests), AudioManager (notifications) | Request or announce a screen transition. Requests are handled synchronously by `ScreenManager`. |
@@ -38,7 +38,8 @@ Screens then request their own music with `SoundRequestEvent`.
 | Screen | Music requested | Navigation |
 |---|---|---|
 | LoadingScreen | `loading` (loop) | Fires `ScreenChangeEvent(..., "MainMenu", true)` after assets load. |
-| MainMenuScreen | `menu` (loop) | Play -> `HeroSelect`; Quit -> `Platform.exit()`. |
+| MainMenuScreen | `menu` (loop) | Play -> `HeroSelect`; Skin Shop -> `Shop`; Quit -> `Platform.exit()`. |
+| ShopScreen | `menu` (loop) | Browse heroes, Outfit/Weapon/Boots skins, buy with shared coins, then equip; Esc -> `MainMenu`. |
 | HeroSelectScreen | `menu` (loop) | Select -> stores `HeroData` in `GameSession`, then `SwapSelect`; Back -> `MainMenu`. |
 | SwapSelectScreen | `menu` (loop) | Picks exactly three of the five heroes and stores them as the battle swap pool in `GameSession`; Start -> `Fight`; Back -> `HeroSelect`. |
 | FightScreen | `battle` (loop) | Change Hero -> `HeroSelect`; Main Menu -> `MainMenu`. |
@@ -188,10 +189,28 @@ Screens then request their own music with `SoundRequestEvent`.
 7. `Screen.onHide()` / `ScreenManager.stop()` detach event handlers and stop the
    shared `AnimationTimer`. No per-screen timers or duplicate listeners remain.
 
+## Skin shop and coins
+
+1. `CoinService` listens to `RoundEndEvent` and `VictoryEvent`. A win in Rounds
+   1-4 adds `Economy.ROUND_CLEAR_COINS` (20); beating the Round 5 boss adds
+   `Economy.BOSS_VICTORY_COINS` (200). Losses add nothing.
+2. Coins, owned skins and equipped skins are stored in `PlayerProfile`, which
+   saves to `~/.bakbakan/profile.properties` and reloads at startup. The wallet
+   is shared by every hero.
+3. `SkinCatalog` defines separate Outfit, Weapon and Boots skins for each hero.
+   Rizal skins cannot be applied to another hero. Each hero has free defaults;
+   alternate skins are bought once with coins and then equipped freely.
+4. `ShopScreen` previews the highlighted skin by setting a temporary preview in
+   `PlayerProfile`; `SpriteProvider.paletteFor` and the weapon drawing read the
+   equipped/preview skins. Preview is cleared when leaving the shop, so it never
+   leaks into other screens.
+5. Skins are cosmetic only: they change palette and weapon colors, never stats,
+   hitboxes or combat rules.
+
 ## Audio ids
 
 - Music: `loading`, `menu`, `battle`, `victory`, `gameover`.
-- SFX: `ui_click`, `jump`, `hit`, `block`, `no_mana`, `round_start`, `ko`,
+- SFX: `ui_click`, `coin`, `jump`, `hit`, `block`, `no_mana`, `round_start`, `ko`,
   plus `skill_<heroId>` and `special_<heroId>` for all five heroes.
 
 Missing files are replaced with generated WAV tones in the system temp folder.

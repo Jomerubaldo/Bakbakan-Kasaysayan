@@ -27,6 +27,7 @@ import com.bakbakan.ui.BackdropArt;
 import com.bakbakan.ui.FinalWarningCinematic;
 import com.bakbakan.ui.Hud;
 import com.bakbakan.ui.ImpactCamera;
+import com.bakbakan.ui.PixelRenderer;
 import com.bakbakan.ui.SpecialCinematic;
 import com.bakbakan.ui.SwapEntrance;
 import com.bakbakan.util.GameConfig;
@@ -79,6 +80,7 @@ public class FightScreen implements Screen {
     private final ImpactCamera impactCamera = new ImpactCamera();
     private final StackPane root;
     private final Canvas canvas;
+    private final PixelRenderer pixels = new PixelRenderer();
     private final StackPane pauseOverlay;
     private final Button resumeButton;
     private final Button quitButton;
@@ -753,7 +755,8 @@ public class FightScreen implements Screen {
 
     @Override
     public void render() {
-        GraphicsContext gc = canvas.getGraphicsContext2D();
+        GraphicsContext out = canvas.getGraphicsContext2D();
+        GraphicsContext gc = pixels.begin();
 
         gc.save();
         impactCamera.applyWorldTransform(gc);
@@ -803,6 +806,8 @@ public class FightScreen implements Screen {
         if (finalWarning.isActive()) {
             finalWarning.render(gc, sprites);
         }
+
+        pixels.end(out);
     }
 
     private void drawBackground(GraphicsContext gc) {

@@ -1,5 +1,6 @@
 package com.bakbakan.screens;
 
+import com.bakbakan.ui.PixelRenderer;
 import com.bakbakan.util.GameConfig;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -16,6 +17,7 @@ public class TitleScreen implements Screen {
 
     private final StackPane root;
     private final Canvas canvas;
+    private final PixelRenderer pixels = new PixelRenderer();
     private double elapsed;
 
     public TitleScreen() {
@@ -42,7 +44,8 @@ public class TitleScreen implements Screen {
 
     @Override
     public void render() {
-        GraphicsContext gc = canvas.getGraphicsContext2D();
+        GraphicsContext out = canvas.getGraphicsContext2D();
+        GraphicsContext gc = pixels.begin();
 
         gc.setFill(new LinearGradient(0, 0, 0, 1, true, CycleMethod.NO_CYCLE,
                 new Stop(0, Color.web("#101a3a")),
@@ -71,5 +74,7 @@ public class TitleScreen implements Screen {
         gc.setFont(Font.font("Segoe UI", FontWeight.NORMAL, 16));
         gc.fillText("Main menu, hero select and battles arrive in later phases.",
                 GameConfig.WIDTH / 2.0, 505);
+
+        pixels.end(out);
     }
 }

@@ -3,10 +3,12 @@ package com.bakbakan.screens;
 import com.bakbakan.assets.AssetManager;
 import com.bakbakan.assets.SpriteProvider;
 import com.bakbakan.entities.HeroData;
+import com.bakbakan.entities.PlayerProfile;
 import com.bakbakan.events.GameEventBus;
 import com.bakbakan.events.ScreenChangeEvent;
 import com.bakbakan.events.SoundRequestEvent;
 import com.bakbakan.ui.BackdropArt;
+import com.bakbakan.ui.PixelRenderer;
 import com.bakbakan.util.GameConfig;
 import javafx.application.Platform;
 import javafx.scene.canvas.Canvas;
@@ -29,13 +31,15 @@ public class MainMenuScreen implements Screen {
     private static final double BUTTON_WIDTH = 320;
     private static final double BUTTON_HEIGHT = 64;
     private static final double BUTTON_X = (GameConfig.WIDTH - BUTTON_WIDTH) / 2.0;
-    private static final double PLAY_Y = 380;
-    private static final double QUIT_Y = 474;
+    private static final double PLAY_Y = 352;
+    private static final double SHOP_Y = 430;
+    private static final double QUIT_Y = 508;
 
     private final GameEventBus bus;
     private final SpriteProvider sprites;
     private final StackPane root;
     private final Canvas canvas;
+    private final PixelRenderer pixels = new PixelRenderer();
 
     private int selected;
     private double elapsed;
@@ -61,6 +65,7 @@ public class MainMenuScreen implements Screen {
     @Override
     public void onShow() {
         selected = 0;
+        PlayerProfile.get().clearPreview();
         bus.fire(new SoundRequestEvent("menu", true));
         render();
     }
@@ -72,7 +77,8 @@ public class MainMenuScreen implements Screen {
 
     @Override
     public void render() {
-        GraphicsContext gc = canvas.getGraphicsContext2D();
+        GraphicsContext out = canvas.getGraphicsContext2D();
+        GraphicsContext gc = pixels.begin();
 
         drawBackdrop(gc);
 
@@ -87,12 +93,36 @@ public class MainMenuScreen implements Screen {
         gc.fillText("Philippine Heroes Fighting Game", GameConfig.WIDTH / 2.0, 300);
 
         drawButton(gc, BUTTON_X, PLAY_Y, "Play", selected == 0);
-        drawButton(gc, BUTTON_X, QUIT_Y, "Quit", selected == 1);
+        drawButton(gc, BUTTON_X, SHOP_Y, "Skin Shop", selected == 1);
+        drawButton(gc, BUTTON_X, QUIT_Y, "Quit", selected == 2);
+
+        drawCoins(gc);
 
         double pulse = 0.55 + 0.45 * Math.sin(elapsed * 3.0);
         gc.setFill(Color.web("#ffffff", pulse));
         gc.setFont(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 16));
-        gc.fillText("Use Up/Down or the mouse, then press Enter", GameConfig.WIDTH / 2.0, 600);
+        gc.fillText("Use Up/Down or the mouse, then press Enter", GameConfig.WIDTH / 2.0, 338);
+
+        pixels.end(out);
+    }
+
+    private void drawCoins(GraphicsContext gc) {
+        double x = GameConfig.WIDTH - 210;
+        gc.setFill(Color.web("#0a0f1e", 0.55));
+        gc.fillRect(x, 28, 172, 44);
+        gc.setStroke(Color.web("#f4c542", 0.7));
+        gc.setLineWidth(2);
+        gc.strokeRect(x, 28, 172, 44);
+
+        gc.setFill(Color.web("#f4c542"));
+        gc.fillOval(x + 12, 36, 26, 26);
+        gc.setFill(Color.web("#8a5a12"));
+        gc.fillOval(x + 18, 42, 14, 14);
+
+        gc.setTextAlign(TextAlignment.LEFT);
+        gc.setFill(Color.web("#f4ecd8"));
+        gc.setFont(Font.font("Segoe UI", FontWeight.BOLD, 22));
+        gc.fillText("COINS  " + PlayerProfile.get().getCoins(), x + 50, 60);
     }
 
     private void drawBackdrop(GraphicsContext gc) {
@@ -331,13 +361,15 @@ public class MainMenuScreen implements Screen {
     }
 
     private void move(int delta) {
-        selected = Math.floorMod(selected + delta, 2);
+        selected = Math.floorMod(selected + delta, 3);
     }
 
     private void activate() {
         bus.fire(new SoundRequestEvent("ui_click", false));
         if (selected == 0) {
             bus.fire(new ScreenChangeEvent(getName(), "HeroSelect", true));
+        } else if (selected == 1) {
+            bus.fire(new ScreenChangeEvent(getName(), "Shop", true));
         } else {
             Platform.exit();
         }
@@ -365,8 +397,11 @@ public class MainMenuScreen implements Screen {
             if (y >= PLAY_Y && y <= PLAY_Y + BUTTON_HEIGHT) {
                 return 0;
             }
-            if (y >= QUIT_Y && y <= QUIT_Y + BUTTON_HEIGHT) {
+            if (y >= SHOP_Y && y <= SHOP_Y + BUTTON_HEIGHT) {
                 return 1;
+            }
+            if (y >= QUIT_Y && y <= QUIT_Y + BUTTON_HEIGHT) {
+                return 2;
             }
         }
         return -1;

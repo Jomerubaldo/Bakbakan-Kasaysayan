@@ -8,6 +8,7 @@ import com.bakbakan.events.GameEventBus;
 import com.bakbakan.events.ScreenChangeEvent;
 import com.bakbakan.events.SoundRequestEvent;
 import com.bakbakan.ui.BackdropArt;
+import com.bakbakan.ui.PixelRenderer;
 import com.bakbakan.util.GameConfig;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -52,6 +53,7 @@ public class HeroSelectScreen implements Screen {
     private final SpriteProvider sprites;
     private final StackPane root;
     private final Canvas canvas;
+    private final PixelRenderer pixels = new PixelRenderer();
     private final List<List<String>> descriptionLines = new ArrayList<>();
 
     private int selected;
@@ -103,7 +105,8 @@ public class HeroSelectScreen implements Screen {
 
     @Override
     public void render() {
-        GraphicsContext gc = canvas.getGraphicsContext2D();
+        GraphicsContext out = canvas.getGraphicsContext2D();
+        GraphicsContext gc = pixels.begin();
 
         drawBackdrop(gc);
 
@@ -129,6 +132,8 @@ public class HeroSelectScreen implements Screen {
         gc.setFont(Font.font("Segoe UI", FontWeight.NORMAL, 12));
         gc.fillText("Esc = Back   |   Every hero is portrayed with respect.",
                 GameConfig.WIDTH / 2.0, 712);
+
+        pixels.end(out);
     }
 
     private void drawBackdrop(GraphicsContext gc) {

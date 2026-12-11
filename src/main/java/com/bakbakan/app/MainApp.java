@@ -10,6 +10,7 @@ import com.bakbakan.screens.LoadingScreen;
 import com.bakbakan.screens.MainMenuScreen;
 import com.bakbakan.screens.ResultScreen;
 import com.bakbakan.screens.ScreenManager;
+import com.bakbakan.screens.ShopScreen;
 import com.bakbakan.screens.SwapSelectScreen;
 import javafx.application.Application;
 import javafx.stage.Stage;
@@ -18,6 +19,7 @@ public class MainApp extends Application {
 
     private ScreenManager screenManager;
     private AudioManager audioManager;
+    private CoinService coinService;
 
     @Override
     public void start(Stage stage) {
@@ -25,10 +27,13 @@ public class MainApp extends Application {
         AssetManager assets = new AssetManager();
         screenManager = new ScreenManager(stage, bus);
         audioManager = new AudioManager(assets, bus);
+        coinService = new CoinService(bus);
+        coinService.attach();
         GameSession session = new GameSession();
 
         screenManager.registerScreen("Loading", () -> new LoadingScreen(assets, bus));
         screenManager.registerScreen("MainMenu", () -> new MainMenuScreen(bus, assets));
+        screenManager.registerScreen("Shop", () -> new ShopScreen(bus, session, assets));
         screenManager.registerScreen("HeroSelect", () -> new HeroSelectScreen(bus, session, assets));
         screenManager.registerScreen("SwapSelect", () -> new SwapSelectScreen(bus, session, assets));
         screenManager.registerScreen("Fight", () -> new FightScreen(bus, session, assets));
@@ -51,6 +56,9 @@ public class MainApp extends Application {
         }
         if (audioManager != null) {
             audioManager.dispose();
+        }
+        if (coinService != null) {
+            coinService.detach();
         }
     }
 }

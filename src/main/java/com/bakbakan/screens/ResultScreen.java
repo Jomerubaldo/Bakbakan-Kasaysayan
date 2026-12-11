@@ -3,10 +3,13 @@ package com.bakbakan.screens;
 import com.bakbakan.combat.CombatConstants;
 import com.bakbakan.entities.GameSession;
 import com.bakbakan.entities.HeroData;
+import com.bakbakan.entities.PlayerProfile;
 import com.bakbakan.events.GameEventBus;
 import com.bakbakan.events.ScreenChangeEvent;
 import com.bakbakan.events.SoundRequestEvent;
 import com.bakbakan.ui.BackdropArt;
+import com.bakbakan.ui.PixelRenderer;
+import com.bakbakan.util.Economy;
 import com.bakbakan.util.GameConfig;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -39,6 +42,7 @@ public class ResultScreen implements Screen {
     private final Mode mode;
     private final StackPane root;
     private final Canvas canvas;
+    private final PixelRenderer pixels = new PixelRenderer();
 
     private int selected;
     private double elapsed;
@@ -82,7 +86,8 @@ public class ResultScreen implements Screen {
 
     @Override
     public void render() {
-        GraphicsContext gc = canvas.getGraphicsContext2D();
+        GraphicsContext out = canvas.getGraphicsContext2D();
+        GraphicsContext gc = pixels.begin();
         drawBackground(gc);
 
         Color accent = switch (mode) {
@@ -121,6 +126,10 @@ public class ResultScreen implements Screen {
             }
         }
 
+        if (mode != Mode.GAME_OVER) {
+            drawReward(gc);
+        }
+
         if (mode == Mode.VICTORY) {
             drawButton(gc, primaryX(), BUTTON_Y, primaryLabel(), selected == 0);
         } else {
@@ -132,6 +141,23 @@ public class ResultScreen implements Screen {
         gc.setFill(Color.web("#6d7796"));
         gc.setFont(Font.font("Segoe UI", FontWeight.NORMAL, 12));
         gc.fillText(hint(), GameConfig.WIDTH / 2.0, 684);
+
+        pixels.end(out);
+    }
+
+    private void drawReward(GraphicsContext gc) {
+        int reward = mode == Mode.VICTORY
+                ? Economy.BOSS_VICTORY_COINS : Economy.ROUND_CLEAR_COINS;
+        gc.setTextAlign(TextAlignment.CENTER);
+        gc.setFill(Color.web("#f4c542"));
+        gc.setFont(Font.font("Segoe UI", FontWeight.BOLD, 20));
+        gc.fillText("+" + reward + " COINS EARNED", GameConfig.WIDTH / 2.0, 452);
+
+        gc.setFill(Color.web("#f4ecd8"));
+        gc.setFont(Font.font("Segoe UI", FontWeight.NORMAL, 14));
+        gc.fillText("Wallet: " + PlayerProfile.get().getCoins()
+                        + " coins   |   Spend them in the Skin Shop",
+                GameConfig.WIDTH / 2.0, 476);
     }
 
     private void drawBackground(GraphicsContext gc) {
