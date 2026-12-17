@@ -137,9 +137,9 @@ public final class SwapEntrance {
         gc.setTextAlign(TextAlignment.CENTER);
         gc.setFont(Font.font("Segoe UI", FontWeight.BOLD, 32));
         gc.setFill(new Color(0.03, 0.05, 0.12, 0.7 * alpha));
-        gc.fillText(hero.name(), GameConfig.WIDTH / 2.0 + 2, 207);
+        gc.fillText(hero.name(), GameConfig.WIDTH / 2.0 + 2, 207, GameConfig.WIDTH - 160);
         gc.setFill(new Color(accent.getRed(), accent.getGreen(), accent.getBlue(), alpha));
-        gc.fillText(hero.name(), GameConfig.WIDTH / 2.0, 205);
+        gc.fillText(hero.name(), GameConfig.WIDTH / 2.0, 205, GameConfig.WIDTH - 160);
         gc.setFont(Font.font("Segoe UI", FontWeight.BOLD, 14));
         gc.setFill(new Color(0.92, 0.94, 1.0, 0.85 * alpha));
         gc.fillText("TAKES THE FIELD!", GameConfig.WIDTH / 2.0, 230);

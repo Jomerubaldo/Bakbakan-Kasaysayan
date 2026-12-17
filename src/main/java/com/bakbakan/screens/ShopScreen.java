@@ -13,6 +13,7 @@ import com.bakbakan.events.ScreenChangeEvent;
 import com.bakbakan.events.SoundRequestEvent;
 import com.bakbakan.ui.PixelRenderer;
 import com.bakbakan.util.GameConfig;
+import com.bakbakan.util.TextFit;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
@@ -28,11 +29,13 @@ import java.util.List;
 
 public class ShopScreen implements Screen {
 
+    private static final int HERO_COLS = 6;
     private static final double HERO_X = 44;
-    private static final double HERO_Y = 82;
-    private static final double HERO_W = 228;
-    private static final double HERO_H = 48;
-    private static final double HERO_GAP = 10;
+    private static final double HERO_Y = 74;
+    private static final double HERO_W = 190;
+    private static final double HERO_H = 28;
+    private static final double HERO_GAP_X = 12;
+    private static final double HERO_GAP_Y = 6;
     private static final double SLOT_X = 448;
     private static final double SLOT_Y = 152;
     private static final double SLOT_W = 250;
@@ -190,21 +193,26 @@ public class ShopScreen implements Screen {
             gc.setTextAlign(TextAlignment.CENTER);
             gc.setFill(toastColor);
             gc.setFont(Font.font("Consolas", FontWeight.BOLD, 18));
-            gc.fillText(toast, GameConfig.WIDTH / 2.0, 132);
+            gc.fillText(toast, GameConfig.WIDTH / 2.0, 150);
         }
     }
 
     private void drawHeroTabs(GraphicsContext gc) {
-        gc.setFont(Font.font("Consolas", FontWeight.BOLD, 15));
+        Font base = Font.font("Consolas", FontWeight.BOLD, 13);
         for (int i = 0; i < HeroData.ALL.size(); i++) {
-            double x = HERO_X + i * (HERO_W + HERO_GAP);
+            int col = i % HERO_COLS;
+            int row = i / HERO_COLS;
+            double x = HERO_X + col * (HERO_W + HERO_GAP_X);
+            double y = HERO_Y + row * (HERO_H + HERO_GAP_Y);
             boolean active = i == heroIndex;
-            panel(gc, x, HERO_Y, HERO_W, HERO_H,
+            panel(gc, x, y, HERO_W, HERO_H,
                     active ? PANEL_HI : PANEL,
                     active ? GOLD : Color.web("#2c3a58"));
+            String name = HeroData.ALL.get(i).name();
             gc.setTextAlign(TextAlignment.CENTER);
             gc.setFill(active ? GOLD : DIM);
-            gc.fillText(HeroData.ALL.get(i).name(), x + HERO_W / 2.0, HERO_Y + 30);
+            gc.setFont(TextFit.fit(base, name, HERO_W - 16, 9));
+            gc.fillText(name, x + HERO_W / 2.0, y + 19, HERO_W - 16);
         }
     }
 
@@ -235,25 +243,42 @@ public class ShopScreen implements Screen {
         gc.fillText("PREVIEW", PREVIEW_X + 20, PREVIEW_Y + 32);
 
         HeroData hero = currentHero();
-        double feetY = PREVIEW_Y + 394;
+        double cx = PREVIEW_X + PREVIEW_W / 2.0;
+        double feetY = PREVIEW_Y + 356;
+        double haloCenterY = feetY - 150;
+
+        double innerX = PREVIEW_X + 10;
+        double innerY = PREVIEW_Y + 10;
+        double innerW = PREVIEW_W - 20;
+        double innerH = PREVIEW_H - 20;
+
+        gc.save();
+        gc.beginPath();
+        gc.rect(innerX, innerY, innerW, innerH);
+        gc.clip();
+
+        gc.setFill(Color.web("#1a2740", 0.55));
+        gc.fillOval(cx - 145, haloCenterY - 145, 290, 290);
+
         gc.setFill(Color.web("#07101f", 0.7));
-        gc.fillOval(PREVIEW_X + 106, feetY - 10, 172, 28);
+        gc.fillOval(cx - 80, feetY - 9, 160, 26);
         gc.setStroke(Color.web("#f4c542", 0.28));
         gc.setLineWidth(2);
-        gc.strokeOval(PREVIEW_X + 106, feetY - 10, 172, 28);
+        gc.strokeOval(cx - 80, feetY - 9, 160, 26);
 
-        sprites.renderPortrait(gc, hero, PREVIEW_X + PREVIEW_W / 2.0, feetY,
-                2.25, true);
+        sprites.renderPortrait(gc, hero, cx, feetY, 1.7, true);
+        gc.restore();
 
         gc.setTextAlign(TextAlignment.CENTER);
         gc.setFill(CREAM);
-        gc.setFont(Font.font("Consolas", FontWeight.BOLD, 22));
-        gc.fillText(hero.name(), PREVIEW_X + PREVIEW_W / 2.0, PREVIEW_Y + 438);
+        gc.setFont(TextFit.fit(Font.font("Consolas", FontWeight.BOLD, 22),
+                hero.name(), PREVIEW_W - 40, 14));
+        gc.fillText(hero.name(), cx, PREVIEW_Y + 420, PREVIEW_W - 40);
 
         gc.setFill(DIM);
-        gc.setFont(Font.font("Consolas", FontWeight.NORMAL, 13));
-        gc.fillText("Weapon: " + hero.weapon(),
-                PREVIEW_X + PREVIEW_W / 2.0, PREVIEW_Y + 458);
+        gc.setFont(TextFit.fit(Font.font("Consolas", FontWeight.NORMAL, 13),
+                "Weapon: " + hero.weapon(), PREVIEW_W - 40, 10));
+        gc.fillText("Weapon: " + hero.weapon(), cx, PREVIEW_Y + 442, PREVIEW_W - 40);
     }
 
     private void drawCards(GraphicsContext gc) {
@@ -277,8 +302,9 @@ public class ShopScreen implements Screen {
 
             gc.setTextAlign(TextAlignment.LEFT);
             gc.setFill(CREAM);
-            gc.setFont(Font.font("Consolas", FontWeight.BOLD, 16));
-            gc.fillText(skin.name(), x + 14, CARD_Y + 32);
+            gc.setFont(TextFit.fit(Font.font("Consolas", FontWeight.BOLD, 16),
+                    skin.name(), CARD_W - 28, 11));
+            gc.fillText(skin.name(), x + 14, CARD_Y + 32, CARD_W - 28);
 
             gc.setFill(DIM);
             gc.setFont(Font.font("Consolas", FontWeight.NORMAL, 12));
@@ -569,16 +595,24 @@ public class ShopScreen implements Screen {
     }
 
     private int heroAt(double x, double y) {
-        if (y < HERO_Y || y > HERO_Y + HERO_H) {
+        int col = (int) ((x - HERO_X) / (HERO_W + HERO_GAP_X));
+        if (col < 0 || col >= HERO_COLS) {
             return -1;
         }
-        for (int i = 0; i < HeroData.ALL.size(); i++) {
-            double bx = HERO_X + i * (HERO_W + HERO_GAP);
-            if (x >= bx && x <= bx + HERO_W) {
-                return i;
-            }
+        double bx = HERO_X + col * (HERO_W + HERO_GAP_X);
+        if (x < bx || x > bx + HERO_W) {
+            return -1;
         }
-        return -1;
+        int row = (int) ((y - HERO_Y) / (HERO_H + HERO_GAP_Y));
+        if (row < 0) {
+            return -1;
+        }
+        double by = HERO_Y + row * (HERO_H + HERO_GAP_Y);
+        if (y < by || y > by + HERO_H) {
+            return -1;
+        }
+        int index = row * HERO_COLS + col;
+        return index < HeroData.ALL.size() ? index : -1;
     }
 
     private int slotAt(double x, double y) {

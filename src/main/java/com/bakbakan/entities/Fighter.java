@@ -413,7 +413,10 @@ public class Fighter extends Entity {
     }
 
     public boolean usesProjectileBasicAttack() {
-        return "rizal".equals(hero.id());
+        return switch (hero.id()) {
+            case "rizal", "gregorio", "marcelo" -> true;
+            default -> false;
+        };
     }
 
     public Rectangle2D getHurtbox() {

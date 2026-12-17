@@ -386,7 +386,7 @@ public class FightScreen implements Screen {
         }
         if (input.consumePress(KeyCode.J)) {
             if (player.tryAttack() && player.usesProjectileBasicAttack()) {
-                skills.castRizalBook(player, opponent);
+                skills.castBasicRanged(player, opponent);
             }
         }
 
@@ -1432,7 +1432,7 @@ public class FightScreen implements Screen {
 
         gc.setFill(Color.web("#f4c542", alpha));
         gc.setFont(Font.font("Segoe UI", FontWeight.BOLD, 25));
-        gc.fillText(enemyData.name(), GameConfig.WIDTH / 2.0, 302);
+        gc.fillText(enemyData.name(), GameConfig.WIDTH / 2.0, 302, GameConfig.WIDTH - 200);
 
         gc.setFill(Color.web("#e8e8f0", 0.9 * alpha));
         gc.setFont(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 14));

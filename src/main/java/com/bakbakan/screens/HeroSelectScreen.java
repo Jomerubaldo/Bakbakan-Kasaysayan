@@ -10,6 +10,7 @@ import com.bakbakan.events.SoundRequestEvent;
 import com.bakbakan.ui.BackdropArt;
 import com.bakbakan.ui.PixelRenderer;
 import com.bakbakan.util.GameConfig;
+import com.bakbakan.util.TextFit;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
@@ -30,12 +31,15 @@ import java.util.List;
 
 public class HeroSelectScreen implements Screen {
 
-    private static final double CARD_WIDTH = 210;
-    private static final double CARD_HEIGHT = 430;
-    private static final double CARD_GAP = 20;
-    private static final double CARD_Y = 140;
+    private static final int COLS = 6;
+    private static final int ROWS = 2;
+    private static final double CARD_WIDTH = 190;
+    private static final double CARD_HEIGHT = 232;
+    private static final double CARD_GAP_X = 12;
+    private static final double CARD_GAP_Y = 14;
+    private static final double CARD_Y = 124;
     private static final double START_X =
-            (GameConfig.WIDTH - (CARD_WIDTH * 5 + CARD_GAP * 4)) / 2.0;
+            (GameConfig.WIDTH - (CARD_WIDTH * COLS + CARD_GAP_X * (COLS - 1))) / 2.0;
 
     private static final double BUTTON_W = 150;
     private static final double BUTTON_H = 46;
@@ -43,10 +47,16 @@ public class HeroSelectScreen implements Screen {
     private static final double BACK_Y = 646;
     private static final double CONFIRM_X = GameConfig.WIDTH - BACK_X - BUTTON_W;
 
-    private static final Font NAME_FONT = Font.font("Segoe UI", FontWeight.BOLD, 20);
-    private static final Font WEAPON_FONT = Font.font("Segoe UI", FontWeight.SEMI_BOLD, 13);
+    private static final double ARROW_R = 16;
+    private static final double ARROW_LEFT_CX = 17;
+    private static final double ARROW_RIGHT_CX = GameConfig.WIDTH - 17;
+    private static final double ARROW_CY =
+            CARD_Y + (ROWS * CARD_HEIGHT + (ROWS - 1) * CARD_GAP_Y) / 2.0;
+
+    private static final Font NAME_FONT = Font.font("Segoe UI", FontWeight.BOLD, 15);
+    private static final Font WEAPON_FONT = Font.font("Segoe UI", FontWeight.SEMI_BOLD, 11);
     private static final Font DESC_FONT = Font.font("Segoe UI", FontWeight.NORMAL, 12);
-    private static final Font STAT_FONT = Font.font("Segoe UI", FontWeight.NORMAL, 11);
+    private static final Font STAT_FONT = Font.font("Segoe UI", FontWeight.NORMAL, 10);
 
     private final GameEventBus bus;
     private final GameSession session;
@@ -59,6 +69,8 @@ public class HeroSelectScreen implements Screen {
     private int selected;
     private boolean backHovered;
     private boolean confirmHovered;
+    private boolean leftArrowHovered;
+    private boolean rightArrowHovered;
     private double elapsed;
 
     public HeroSelectScreen(GameEventBus bus, GameSession session, AssetManager assets) {
@@ -94,6 +106,8 @@ public class HeroSelectScreen implements Screen {
         }
         backHovered = false;
         confirmHovered = false;
+        leftArrowHovered = false;
+        rightArrowHovered = false;
         bus.fire(new SoundRequestEvent("menu", true));
         render();
     }
@@ -117,12 +131,18 @@ public class HeroSelectScreen implements Screen {
 
         gc.setFill(Color.web("#9aa4c0"));
         gc.setFont(Font.font("Segoe UI", FontWeight.NORMAL, 15));
-        gc.fillText("Arrow keys or mouse to browse. Enter or click a card to fight.",
+        gc.fillText("Click the side arrows or use Left / Right to browse. Enter or click a card to fight.",
                 GameConfig.WIDTH / 2.0, 106);
 
         for (int i = 0; i < HeroData.ALL.size(); i++) {
-            drawCard(gc, i, START_X + i * (CARD_WIDTH + CARD_GAP));
+            int col = i % COLS;
+            int row = i / COLS;
+            double x = START_X + col * (CARD_WIDTH + CARD_GAP_X);
+            double y = CARD_Y + row * (CARD_HEIGHT + CARD_GAP_Y);
+            drawCard(gc, i, x, y);
         }
+
+        drawArrowButtons(gc);
 
         drawBottomButton(gc, BACK_X, BACK_Y, "Back", backHovered);
         drawBottomButton(gc, CONFIRM_X, BACK_Y, "Select", confirmHovered);
@@ -186,7 +206,8 @@ public class HeroSelectScreen implements Screen {
     }
 
     private void drawPortraitFrame(GraphicsContext gc, double x, double y, double w, double h,
-                                   HeroData hero, Color accent, boolean selected) {
+                                   HeroData hero, Color accent, boolean selected,
+                                   double scale) {
         Color primary = Color.web(hero.primaryColor());
 
         gc.setFill(new LinearGradient(0, 0, 0, 1, true, CycleMethod.NO_CYCLE,
@@ -205,7 +226,7 @@ public class HeroSelectScreen implements Screen {
         gc.setFill(Color.web("#000000", 0.30));
         gc.fillOval(x + w / 2.0 - 46, y + h - 24, 92, 16);
 
-        sprites.renderPortrait(gc, hero, x + w / 2.0, y + h - 12, 0.66, true);
+        sprites.renderPortrait(gc, hero, x + w / 2.0, y + h - 12, scale, true);
         gc.restore();
 
         gc.setStroke(selected ? accent : Color.web("#2a3350"));
@@ -220,7 +241,7 @@ public class HeroSelectScreen implements Screen {
         gc.strokeLine(x + w - 8, y + 8, x + w - 8, y + 26);
     }
 
-    private void drawCard(GraphicsContext gc, int index, double x) {
+    private void drawCard(GraphicsContext gc, int index, double x, double y) {
         HeroData hero = HeroData.ALL.get(index);
         Color primary = Color.web(hero.primaryColor());
         Color accent = Color.web(hero.accentColor());
@@ -228,48 +249,39 @@ public class HeroSelectScreen implements Screen {
 
         if (isSelected) {
             gc.setFill(new Color(accent.getRed(), accent.getGreen(), accent.getBlue(), 0.20));
-            gc.fillRoundRect(x - 7, CARD_Y - 7, CARD_WIDTH + 14, CARD_HEIGHT + 14, 24, 24);
+            gc.fillRoundRect(x - 5, y - 5, CARD_WIDTH + 10, CARD_HEIGHT + 10, 20, 20);
         }
 
         gc.setFill(Color.web("#0f1b2a"));
-        gc.fillRoundRect(x, CARD_Y, CARD_WIDTH, CARD_HEIGHT, 16, 16);
+        gc.fillRoundRect(x, y, CARD_WIDTH, CARD_HEIGHT, 14, 14);
         gc.setStroke(isSelected ? accent : Color.web("#2a3350"));
         gc.setLineWidth(isSelected ? 3 : 1.5);
-        gc.strokeRoundRect(x, CARD_Y, CARD_WIDTH, CARD_HEIGHT, 16, 16);
+        gc.strokeRoundRect(x, y, CARD_WIDTH, CARD_HEIGHT, 14, 14);
 
         gc.setFill(primary);
-        gc.fillRect(x + 2, CARD_Y + 2, CARD_WIDTH - 4, 8);
+        gc.fillRect(x + 2, y + 2, CARD_WIDTH - 4, 6);
 
         gc.setTextAlign(TextAlignment.CENTER);
         gc.setFill(Color.web("#f4f6ff"));
-        gc.setFont(NAME_FONT);
-        gc.fillText(hero.name(), x + CARD_WIDTH / 2.0, CARD_Y + 42);
+        gc.setFont(TextFit.fit(NAME_FONT, hero.name(), CARD_WIDTH - 16, 11));
+        gc.fillText(hero.name(), x + CARD_WIDTH / 2.0, y + 26, CARD_WIDTH - 16);
 
         gc.setFill(accent);
-        gc.setFont(WEAPON_FONT);
-        gc.fillText(hero.weapon(), x + CARD_WIDTH / 2.0, CARD_Y + 64);
+        gc.setFont(TextFit.fit(WEAPON_FONT, hero.weapon(), CARD_WIDTH - 16, 9));
+        gc.fillText(hero.weapon(), x + CARD_WIDTH / 2.0, y + 42, CARD_WIDTH - 16);
 
-        drawPortraitFrame(gc, x + 14, CARD_Y + 76, CARD_WIDTH - 28, 132,
-                hero, accent, isSelected);
+        drawPortraitFrame(gc, x + 10, y + 50, CARD_WIDTH - 20, 86,
+                hero, accent, isSelected, 0.40);
 
-        gc.setTextAlign(TextAlignment.LEFT);
-        gc.setFill(Color.web("#b9c2da"));
-        gc.setFont(DESC_FONT);
-        List<String> lines = descriptionLines.get(index);
-        int visible = Math.min(lines.size(), 3);
-        for (int line = 0; line < visible; line++) {
-            gc.fillText(lines.get(line), x + 14, CARD_Y + 228 + line * 15);
-        }
-
-        drawStat(gc, x + 14, CARD_Y + 282, "SPD", hero.speed(), accent);
-        drawStat(gc, x + 14, CARD_Y + 314, "DMG", hero.damage(), accent);
-        drawStat(gc, x + 14, CARD_Y + 346, "RNG", hero.range(), accent);
-        drawStat(gc, x + 14, CARD_Y + 378, "DEF", hero.defense(), accent);
+        drawStat(gc, x + 12, y + 146, "SPD", hero.speed(), accent);
+        drawStat(gc, x + 12, y + 166, "DMG", hero.damage(), accent);
+        drawStat(gc, x + 12, y + 186, "DEF", hero.defense(), accent);
 
         gc.setTextAlign(TextAlignment.CENTER);
         gc.setFill(Color.web("#7f8aa8"));
         gc.setFont(STAT_FONT);
-        gc.fillText("Mana regen " + (int) hero.manaRegen(), x + CARD_WIDTH / 2.0, CARD_Y + 414);
+        gc.fillText("Mana regen " + (int) hero.manaRegen(),
+                x + CARD_WIDTH / 2.0, y + 214);
     }
 
     private void drawStat(GraphicsContext gc, double x, double y,
@@ -301,6 +313,31 @@ public class HeroSelectScreen implements Screen {
         gc.fillText(label, x + BUTTON_W / 2.0, y + 30);
     }
 
+    private void drawArrowButtons(GraphicsContext gc) {
+        drawArrowButton(gc, ARROW_LEFT_CX, ARROW_CY, true, leftArrowHovered);
+        drawArrowButton(gc, ARROW_RIGHT_CX, ARROW_CY, false, rightArrowHovered);
+    }
+
+    private void drawArrowButton(GraphicsContext gc, double cx, double cy,
+                                 boolean left, boolean hovered) {
+        gc.setFill(hovered ? Color.web("#f4c542") : Color.web("#141d33", 0.88));
+        gc.fillOval(cx - ARROW_R, cy - ARROW_R, ARROW_R * 2, ARROW_R * 2);
+        gc.setStroke(hovered ? Color.web("#ffe89a") : Color.web("#34405f"));
+        gc.setLineWidth(2);
+        gc.strokeOval(cx - ARROW_R, cy - ARROW_R, ARROW_R * 2, ARROW_R * 2);
+
+        gc.setFill(hovered ? Color.web("#0b1020") : Color.web("#f4c542"));
+        double half = 8;
+        double depth = 6;
+        if (left) {
+            gc.fillPolygon(new double[]{cx + depth, cx - depth, cx + depth},
+                    new double[]{cy - half, cy, cy + half}, 3);
+        } else {
+            gc.fillPolygon(new double[]{cx - depth, cx + depth, cx - depth},
+                    new double[]{cy - half, cy, cy + half}, 3);
+        }
+    }
+
     @Override
     public void onKeyPressed(KeyEvent event) {
         KeyCode code = event.getCode();
@@ -308,6 +345,10 @@ public class HeroSelectScreen implements Screen {
             selected = Math.floorMod(selected - 1, HeroData.ALL.size());
         } else if (code == KeyCode.RIGHT || code == KeyCode.D) {
             selected = Math.floorMod(selected + 1, HeroData.ALL.size());
+        } else if (code == KeyCode.UP || code == KeyCode.W) {
+            selected = Math.floorMod(selected - COLS, HeroData.ALL.size());
+        } else if (code == KeyCode.DOWN || code == KeyCode.S) {
+            selected = Math.floorMod(selected + COLS, HeroData.ALL.size());
         } else if (code == KeyCode.ENTER || code == KeyCode.SPACE) {
             confirm();
         } else if (code == KeyCode.ESCAPE || code == KeyCode.BACK_SPACE) {
@@ -323,10 +364,22 @@ public class HeroSelectScreen implements Screen {
         }
         backHovered = inside(event.getX(), event.getY(), BACK_X, BACK_Y, BUTTON_W, BUTTON_H);
         confirmHovered = inside(event.getX(), event.getY(), CONFIRM_X, BACK_Y, BUTTON_W, BUTTON_H);
+        leftArrowHovered = inCircle(event.getX(), event.getY(), ARROW_LEFT_CX, ARROW_CY, ARROW_R + 4);
+        rightArrowHovered = inCircle(event.getX(), event.getY(), ARROW_RIGHT_CX, ARROW_CY, ARROW_R + 4);
     }
 
     @Override
     public void onMouseClicked(MouseEvent event) {
+        if (inCircle(event.getX(), event.getY(), ARROW_LEFT_CX, ARROW_CY, ARROW_R + 4)) {
+            selected = Math.floorMod(selected - 1, HeroData.ALL.size());
+            bus.fire(new SoundRequestEvent("ui_click", false));
+            return;
+        }
+        if (inCircle(event.getX(), event.getY(), ARROW_RIGHT_CX, ARROW_CY, ARROW_R + 4)) {
+            selected = Math.floorMod(selected + 1, HeroData.ALL.size());
+            bus.fire(new SoundRequestEvent("ui_click", false));
+            return;
+        }
         int card = cardAt(event.getX(), event.getY());
         if (card >= 0) {
             selected = card;
@@ -343,13 +396,19 @@ public class HeroSelectScreen implements Screen {
     }
 
     private int cardAt(double x, double y) {
-        if (y < CARD_Y || y > CARD_Y + CARD_HEIGHT) {
+        int col = (int) ((x - START_X) / (CARD_WIDTH + CARD_GAP_X));
+        if (col < 0 || col >= COLS) {
             return -1;
         }
-        for (int i = 0; i < HeroData.ALL.size(); i++) {
-            double cardX = START_X + i * (CARD_WIDTH + CARD_GAP);
-            if (x >= cardX && x <= cardX + CARD_WIDTH) {
-                return i;
+        double cellX = START_X + col * (CARD_WIDTH + CARD_GAP_X);
+        if (x < cellX || x > cellX + CARD_WIDTH) {
+            return -1;
+        }
+        for (int row = 0; row < ROWS; row++) {
+            double cellY = CARD_Y + row * (CARD_HEIGHT + CARD_GAP_Y);
+            if (y >= cellY && y <= cellY + CARD_HEIGHT) {
+                int index = row * COLS + col;
+                return index < HeroData.ALL.size() ? index : -1;
             }
         }
         return -1;
@@ -357,6 +416,12 @@ public class HeroSelectScreen implements Screen {
 
     private boolean inside(double x, double y, double rx, double ry, double rw, double rh) {
         return x >= rx && x <= rx + rw && y >= ry && y <= ry + rh;
+    }
+
+    private boolean inCircle(double x, double y, double cx, double cy, double r) {
+        double dx = x - cx;
+        double dy = y - cy;
+        return dx * dx + dy * dy <= r * r;
     }
 
     private void confirm() {

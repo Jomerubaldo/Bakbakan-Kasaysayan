@@ -60,7 +60,70 @@ public record BossData(
                             + "1521. Lapulapu's death is unrecorded, so Magellan stands "
                             + "as his legendary nemesis.",
                     DEFAULT_BOSS_HEALTH, DEFAULT_BOSS_DAMAGE_MULTIPLIER,
-                    "#4A5560", "#C0392B", "boss_magellan")
+                    "#4A5560", "#C0392B", "boss_magellan"),
+            new BossData(
+                    "gregorio",
+                    "Major Peyton C. March",
+                    "Rifle & Saber",
+                    "He led the American attackers at Tirad Pass on December 2, 1899. "
+                            + "Del Pilar died covering Aguinaldo's retreat, struck by a "
+                            + "bullet to the neck.",
+                    DEFAULT_BOSS_HEALTH, DEFAULT_BOSS_DAMAGE_MULTIPLIER,
+                    "#2E3B4A", "#C9A227", "boss_march"),
+            new BossData(
+                    "jacinto",
+                    "General Elwell Otis",
+                    "Rifle & Saber",
+                    "As American military governor he pressed the war in which Jacinto "
+                            + "fought and fell. Jacinto died of malaria in 1899, so Otis "
+                            + "stands as his era's nemesis.",
+                    DEFAULT_BOSS_HEALTH, DEFAULT_BOSS_DAMAGE_MULTIPLIER,
+                    "#3A4A5A", "#D4AF37", "boss_otis"),
+            new BossData(
+                    "gabriela",
+                    "Miguel Vicos",
+                    "Bolo & Dagger",
+                    "He helped assassinate Diego Silang in May 1763. Gabriela took up "
+                            + "arms to avenge her husband, then was hanged at Vigan on "
+                            + "September 20, 1763.",
+                    DEFAULT_BOSS_HEALTH, DEFAULT_BOSS_DAMAGE_MULTIPLIER,
+                    "#5A3A2A", "#C0392B", "boss_vicos"),
+            new BossData(
+                    "teresa",
+                    "General Primo de Rivera",
+                    "Rifle & Saber",
+                    "He commanded the Spanish forces at the Battle of Sapong Hills in "
+                            + "December 1898, where Magbanua's bolo troops won their "
+                            + "decisive victory.",
+                    DEFAULT_BOSS_HEALTH, DEFAULT_BOSS_DAMAGE_MULTIPLIER,
+                    "#5C6B4A", "#C9A227", "boss_primo"),
+            new BossData(
+                    "marcelo",
+                    "Fray Jose Rodriguez",
+                    "Cross & Quill",
+                    "The friar polemicist Del Pilar answered in the fiery pamphlet "
+                            + "'Caiigat Cayo.' Their war of words defined the "
+                            + "Propaganda Movement.",
+                    DEFAULT_BOSS_HEALTH, DEFAULT_BOSS_DAMAGE_MULTIPLIER,
+                    "#4A3A2A", "#D4AF37", "boss_rodriguez"),
+            new BossData(
+                    "melchora",
+                    "Governor-General Ramon Blanco",
+                    "Saber & Rifle",
+                    "He placed the revolution under martial law and had Tandang Sora "
+                            + "arrested and exiled to Guam in 1896. She endured and "
+                            + "returned home in 1903.",
+                    DEFAULT_BOSS_HEALTH, DEFAULT_BOSS_DAMAGE_MULTIPLIER,
+                    "#1E2A4D", "#C9A227", "boss_blanco"),
+            new BossData(
+                    "marcela",
+                    "Governor-General Basilio Augustin",
+                    "Saber & Rifle",
+                    "His government moved to deport her husband Felipe as a "
+                            + "filibustero, forcing the family into Hong Kong exile "
+                            + "where she sewed the first Philippine flag.",
+                    DEFAULT_BOSS_HEALTH, DEFAULT_BOSS_DAMAGE_MULTIPLIER,
+                    "#3A4A3A", "#D4AF37", "boss_augustin")
     );
 
     public static BossData forHero(HeroData hero) {

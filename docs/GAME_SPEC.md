@@ -7,7 +7,7 @@
 - Every screen renders through PixelRenderer into a low-resolution buffer (PIXEL_SCALE 2) and upscales with nearest-neighbour sampling for a pixel-art look; drawing and mouse coordinates stay in the normal 1280x720 space.
 
 2. SCREENS / FLOW
-Loading -> Main Menu (Play, Skin Shop, Quit) -> Hero Select (5 heroes, stats preview, mouse + keyboard) -> Swap Select (pick exactly 3 of the same 5 heroes as in-battle swap options) -> Fight -> (Pause overlay) -> Round Win screen ("You Win! Round cleared! Keep the streak alive." then Next Round) / Game Over screen ("You Lose! They got you this time. Get up and run it back!" with Continue = restart from Round 1, and Main Menu) / Final Victory screen after beating Round 5 ("Victory! Boss defeated! Your hero's legend is complete.").
+Loading -> Main Menu (Play, Skin Shop, Quit) -> Hero Select (12 heroes, stats preview, mouse + keyboard) -> Swap Select (pick exactly 3 of the same 12 heroes as in-battle swap options) -> Fight -> (Pause overlay) -> Round Win screen ("You Win! Round cleared! Keep the streak alive." then Next Round) / Game Over screen ("You Lose! They got you this time. Get up and run it back!" with Continue = restart from Round 1, and Main Menu) / Final Victory screen after beating Round 5 ("Victory! Boss defeated! Your hero's legend is complete.").
 Skin Shop is a side screen from the main menu; it never interrupts a run.
 
 3. CONTROLS
@@ -20,7 +20,7 @@ A/D move, Space jump, S duck (hold), J basic attack, K skill (costs mana), L blo
 - Special bar 0-100: fills when dealing and receiving damage. At 100 show "SPECIAL READY"; pressing R uses the hero's special and resets the bar to 0.
 - Block reduces melee damage by 70%. Ducking avoids high projectiles.
 - Round timer 1:00. On timeout the fighter with higher health wins; a tie counts as a loss for the player.
-- Rounds 1-2: Spanish colonial soldiers (Scout, Guard). Rounds 3-4: American colonial soldiers (Rifleman, Sergeant). Difficulty rises each round. Round 5: a hero-specific historical final boss with higher health/damage. A warning/story cinematic plays before Round 5 and tells the true fate of the five heroes, highlighting the chosen hero. It has no timer and no skip; the player advances each slide with Enter only.
+- Rounds 1-2: Spanish colonial soldiers (Scout, Guard). Rounds 3-4: American colonial soldiers (Rifleman, Sergeant). Difficulty rises each round. Round 5: a hero-specific historical final boss with higher health/damage. A warning/story cinematic plays before Round 5 and tells the true fate of the roster, highlighting the chosen hero. It has no timer and no skip; the player advances each slide with Enter only.
 - Losing to the final boss shows a short hero-specific English legacy message on the Game Over screen (e.g., Rizal's words live on in every generation).
 - Player loses any round -> Game Over -> Continue restarts from Round 1 (even if lost in round 2 or 3).
 - Player wins rounds 1-4 -> "You Win" screen -> next round. Wins round 5 -> Final Victory screen.
@@ -31,18 +31,39 @@ A/D move, Space jump, S duck (hold), J basic attack, K skill (costs mana), L blo
 - Antonio Luna: strong, slower. J sword slash. K rifle shot. R artillery barrage (multi-hit).
 - Apolinario Mabini: tactical, fastest mana regen. J cane strike. K quill throw. R "Decalogue" scroll light beam.
 - Lapulapu: heavy defender. J kampilan slash. K kampilan wave. R "Mactan tidal strike" wave.
+- Gregorio del Pilar: ranged. J rifle shot (projectile). K quick rifle shot. R "Tirad Pass" flag dash.
+- Emilio Jacinto: fast, short range. J bolo slash. K quill throw. R "Kartilya" light beam.
+- Gabriela Silang: strong, short range. J bolo slash. K flag dash. R "Ilocos Rising" shockwave.
+- Teresa Magbanua: balanced fighter. J bolo slash. K kampilan wave. R "Sapong Hills" artillery barrage (multi-hit).
+- Marcelo H. del Pilar: ranged. J book throw (projectile). K ink splash. R "La Solidaridad" giant book slam.
+- Melchora Aquino: sturdy support. J staff strike. K ground shockwave. R "Mother of the Katipunan" blast.
+- Marcela Agoncillo: agile seamstress. J scissors slash. K quill throw. R "First Philippine Flag" light beam.
 FINAL BOSS (put in one easy-to-edit BossData config; historically accurate per selected hero):
 - Jose Rizal -> Governor-General Camilo de Polavieja, who approved the death sentence carried out by firing squad at Bagumbayan.
 - Andres Bonifacio -> Mayor Lazaro Makapagal, who led the execution squad at Maragondon under the Council of War.
 - Antonio Luna -> Captain Pedro Janolino of the Presidential Guard at Cabanatuan.
 - Apolinario Mabini -> General Arthur MacArthur, whose military government exiled Mabini to Guam; Mabini died of cholera, not by weapon.
 - Lapulapu -> Ferdinand Magellan, defeated at Mactan. Lapulapu's own death is unrecorded, so Magellan serves as his historical nemesis.
+- Gregorio del Pilar -> Major Peyton C. March, the American officer whose forces pursued and defeated del Pilar at Tirad Pass.
+- Emilio Jacinto -> General Elwell Otis, American military governor during the Philippine-American War; Jacinto died of malaria, so Otis is his era nemesis.
+- Gabriela Silang -> Miguel Vicos, the Spanish official whose forces captured and executed her after Diego Silang's revolt.
+- Teresa Magbanua -> General Primo de Rivera, the Spanish governor-general whose troops faced Magbanua's forces around Sapong Hills.
+- Marcelo H. del Pilar -> Fray Jose Rodriguez, the friar who denounced del Pilar and the Propaganda Movement.
+- Melchora Aquino -> Governor-General Ramon Blanco, who ordered the arrest and exile of the Mother of the Katipunan.
+- Marcela Agoncillo -> Governor-General Basilio Augustin, the Spanish governor-general at the time the first Philippine flag was sewn in exile.
 - Each boss keeps the shared "final_boss" melee moveset and AI logic but uses a distinct procedural costume, headgear, weapon, skill, and special:
   - Polavieja: K "Saber Command" (gold command wave); R "Bagumbayan Firing Squad" (long-range volley).
   - Makapagal: K "Bolo Strike" (short bolo wave); R "Maragondon Volley" (three staggered rifle hits).
   - Janolino: K "Guard Rifle Burst" (three-shot burst); R "Cabanatuan Ambush" (three close-range sword slashes).
   - MacArthur: K "Heavy Rifle" (slow blue tracer); R "Colonial Bombardment" (single heavy shell).
   - Magellan: K "Arquebus" (slow heavy shot); R "Mactan Charge" (armored sword dash).
+  - March: K "Tirad Volley" (three-round rifle burst); R "Pass Fusillade" (three staggered rifle strikes).
+  - Otis: K "Heavy Rifle" (slow blue tracer); R "Colonial Bombardment" (single heavy shell).
+  - Vicos: K "Bolo Strike" (short bolo wave); R "Ilocos Retaliation" (two saber strikes).
+  - Primo de Rivera: K "Rifle Shot" (single shot); R "Sapong Command" (saber strike then rifle strike).
+  - Rodriguez: K "Quill Throw" (ink projectile); R "Friar's Denunciation" (light beam).
+  - Blanco: K "Saber Command" (gold command wave); R "Firing Squad" (long-range volley).
+  - Augustin: K "Rifle Shot" (single shot); R "Colonial Bombardment" (single heavy shell).
 
 6. ASSETS
 - No copyrighted material (no Street Fighter music or sprites).

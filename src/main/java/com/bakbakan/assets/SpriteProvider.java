@@ -124,6 +124,27 @@ public class SpriteProvider {
             case "mabini" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
                     Color.web("#1c1c24"), Color.web("#f2efe6"),
                     Color.web("#22222a"), Color.web("#141418"), Color.web("#f0e68c"));
+            case "gregorio" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
+                    Color.web("#2E4A6E"), Color.web("#E8C24A"),
+                    Color.web("#1E3450"), Color.web("#2A2320"), Color.web("#E8C24A"));
+            case "jacinto" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
+                    Color.web("#3A2440"), Color.web("#E0B84C"),
+                    Color.web("#241830"), Color.web("#1C1C24"), Color.web("#E0B84C"));
+            case "gabriela" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
+                    Color.web("#8A2A3A"), Color.web("#E8C24A"),
+                    Color.web("#5A1A26"), Color.web("#3A2A1E"), Color.web("#E8C24A"));
+            case "teresa" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
+                    Color.web("#3B5BA5"), Color.web("#E8C24A"),
+                    Color.web("#24386B"), Color.web("#2A2320"), Color.web("#E8C24A"));
+            case "marcelo" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
+                    Color.web("#23262D"), Color.web("#E8DCB0"),
+                    Color.web("#2F2F36"), Color.web("#191A1F"), Color.web("#F4C542"));
+            case "melchora" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
+                    Color.web("#8A4A2A"), Color.web("#F4C542"),
+                    Color.web("#5A2E1A"), Color.web("#3A2A1E"), Color.web("#F4C542"));
+            case "marcela" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
+                    Color.web("#B03A2E"), Color.web("#F4C542"),
+                    Color.web("#7A1F1F"), Color.web("#3A2A1E"), Color.web("#F4C542"));
             case "spanish_soldier" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
                     Color.web("#3B5B8C"), Color.web("#C0392B"),
                     Color.web("#2A3F66"), BOOT, Color.web("#E0B84C"));
@@ -151,6 +172,33 @@ public class SpriteProvider {
                     Color.web("#4A5560"), Color.web("#C0392B"),
                     Color.web("#2A2320"), Color.web("#1A1410"),
                     Color.web("#C0392B"));
+            case "boss_march" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
+                    Color.web("#2E3B4A"), Color.web("#C9A227"),
+                    Color.web("#1E2833"), Color.web("#14161C"),
+                    Color.web("#C9A227"));
+            case "boss_otis" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
+                    Color.web("#3A4A5A"), Color.web("#D4AF37"),
+                    Color.web("#2A3644"), Color.web("#3A2A1E"),
+                    Color.web("#D4AF37"));
+            case "boss_vicos" -> new Palette(Color.web("#c98a58"), Color.web("#a06a40"),
+                    Color.web("#1a120d"), Color.web("#5A3A2A"), Color.web("#C0392B"),
+                    Color.web("#3A2418"), Color.web("#2A2320"), Color.web("#C0392B"));
+            case "boss_primo" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
+                    Color.web("#5C6B4A"), Color.web("#C9A227"),
+                    Color.web("#44503A"), Color.web("#2A2320"),
+                    Color.web("#C9A227"));
+            case "boss_rodriguez" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
+                    Color.web("#4A3A2A"), Color.web("#D4AF37"),
+                    Color.web("#3A2E20"), Color.web("#2A2320"),
+                    Color.web("#D4AF37"));
+            case "boss_blanco" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
+                    Color.web("#1E2A4D"), Color.web("#C9A227"),
+                    Color.web("#14161C"), Color.web("#0E0A0C"),
+                    Color.web("#C9A227"));
+            case "boss_augustin" -> new Palette(SKIN, SKIN_SHADOW, HAIR,
+                    Color.web("#3A4A3A"), Color.web("#D4AF37"),
+                    Color.web("#2A3628"), Color.web("#2A2320"),
+                    Color.web("#D4AF37"));
             case "final_boss" -> new Palette(Color.web("#d8b48a"),
                     Color.web("#b98f65"), Color.web("#141014"),
                     Color.web("#2A1520"), GOLD,
@@ -683,6 +731,22 @@ public class SpriteProvider {
                     ? lerp(0, -9, ease(t / 0.30))
                     : lerp(-9, 10, ease(clamp01((t - 0.30) / 0.20))))
                     : lerp(1, 9, ease(clamp01(t / 0.30)));
+            case "gregorio", "jacinto", "teresa", "marcelo", "marcela" -> special
+                    ? (t < 0.35
+                    ? lerp(0, -6, ease(t / 0.35))
+                    : lerp(-6, 9, ease(clamp01((t - 0.35) / 0.20))))
+                    : lerp(1, 6, ease(clamp01(t / 0.30)));
+            case "gabriela", "melchora" -> special
+                    ? (t < 0.30
+                    ? lerp(0, -8, ease(t / 0.30))
+                    : lerp(-8, 10, ease(clamp01((t - 0.30) / 0.20))))
+                    : lerp(2, 8, ease(clamp01(t / 0.25)));
+            case "boss_march", "boss_otis", "boss_vicos", "boss_primo",
+                    "boss_rodriguez", "boss_blanco", "boss_augustin" -> special
+                    ? (t < 0.35
+                    ? lerp(0, -7, ease(t / 0.35))
+                    : lerp(-7, 10, ease(clamp01((t - 0.35) / 0.20))))
+                    : lerp(1, 4, ease(clamp01(t / 0.30)));
             case "spanish_soldier", "american_soldier" ->
                     lerp(1, 4, ease(clamp01(t / 0.30)));
             case "final_boss", "boss_polavieja", "boss_makapagal",
@@ -748,7 +812,14 @@ public class SpriteProvider {
                 || "boss_makapagal".equals(id)
                 || "boss_janolino".equals(id)
                 || "boss_macarthur".equals(id)
-                || "boss_magellan".equals(id);
+                || "boss_magellan".equals(id)
+                || "boss_march".equals(id)
+                || "boss_otis".equals(id)
+                || "boss_vicos".equals(id)
+                || "boss_primo".equals(id)
+                || "boss_rodriguez".equals(id)
+                || "boss_blanco".equals(id)
+                || "boss_augustin".equals(id);
     }
 
     private Arm armPose(double shoulderX, double upperAngle, double elbowFlex) {
@@ -827,6 +898,13 @@ public class SpriteProvider {
             case "lapulapu" -> drawLapulapuTorso(gc, p);
             case "luna" -> drawLunaTorso(gc, p, body);
             case "mabini" -> drawMabiniTorso(gc, p, body);
+            case "gregorio" -> drawGregorioTorso(gc, p, body);
+            case "jacinto" -> drawJacintoTorso(gc, p, body);
+            case "gabriela" -> drawGabrielaTorso(gc, p, body);
+            case "teresa" -> drawTeresaTorso(gc, p, body);
+            case "marcelo" -> drawMarceloTorso(gc, p, body);
+            case "melchora" -> drawMelchoraTorso(gc, p, body);
+            case "marcela" -> drawMarcelaTorso(gc, p, body);
             case "spanish_soldier" -> drawSoldierTorso(gc, p, true);
             case "american_soldier" -> drawSoldierTorso(gc, p, false);
             case "boss_polavieja" -> drawSpanishOfficerTorso(gc, p);
@@ -834,6 +912,13 @@ public class SpriteProvider {
             case "boss_janolino" -> drawFilipinoOfficerTorso(gc, p, body);
             case "boss_macarthur" -> drawAmericanOfficerTorso(gc, p);
             case "boss_magellan" -> drawConquistadorTorso(gc, p, body);
+            case "boss_march" -> drawAmericanOfficerTorso(gc, p);
+            case "boss_otis" -> drawAmericanOfficerTorso(gc, p);
+            case "boss_vicos" -> drawFilipinoOfficerTorso(gc, p, body);
+            case "boss_primo" -> drawSpanishOfficerTorso(gc, p);
+            case "boss_rodriguez" -> drawMabiniTorso(gc, p, body);
+            case "boss_blanco" -> drawSpanishOfficerTorso(gc, p);
+            case "boss_augustin" -> drawSpanishOfficerTorso(gc, p);
             case "final_boss" -> drawVerdugoTorso(gc, p, body);
             default -> {
             }
@@ -982,6 +1067,165 @@ public class SpriteProvider {
         gc.setLineWidth(2);
         gc.strokeArc(-18, -92, 26, 18, 200, 140, ArcType.OPEN);
         gc.setLineWidth(1);
+    }
+
+    private void drawGregorioTorso(GraphicsContext gc, Palette p, Color body) {
+        gc.setFill(Color.web("#E8C24A"));
+        gc.fillRect(-28, -116, 56, 6);
+        gc.setFill(p.torso().darker());
+        gc.fillRect(-28, -110, 56, 4);
+
+        gc.setStroke(Color.web("#E8E0CC", 0.5));
+        gc.setLineWidth(1);
+        for (int i = -24; i <= 24; i += 6) {
+            gc.strokeLine(i, -106, i, -64);
+        }
+
+        gc.setFill(p.trim());
+        gc.fillRoundRect(-30, -62, 60, 10, 3, 3);
+        gc.fillRect(-20, -112, 4, 44);
+        gc.fillOval(-4, -100, 8, 8);
+
+        gc.setFill(body);
+        gc.fillRoundRect(-30, -58, 22, 30, 7, 7);
+        gc.fillRoundRect(8, -58, 22, 30, 7, 7);
+        gc.setFill(p.trim());
+        for (int i = 0; i < 4; i++) {
+            gc.fillOval(-2, -104 + i * 10, 4, 4);
+        }
+    }
+
+    private void drawJacintoTorso(GraphicsContext gc, Palette p, Color body) {
+        gc.setFill(RED);
+        gc.fillPolygon(new double[]{-26, -18, 20, 12},
+                new double[]{-112, -108, -66, -70}, 4);
+
+        gc.setFill(p.trim());
+        gc.fillRect(-2, -112, 4, 48);
+        gc.fillOval(-6, -104, 12, 12);
+
+        gc.setFill(body.darker());
+        gc.fillPolygon(new double[]{-28, -13, -15, -28},
+                new double[]{-116, -116, -64, -56}, 4);
+        gc.fillPolygon(new double[]{28, 13, 15, 28},
+                new double[]{-116, -116, -64, -56}, 4);
+
+        gc.setFill(body);
+        gc.fillRoundRect(-30, -62, 23, 36, 8, 8);
+        gc.fillRoundRect(7, -62, 23, 36, 8, 8);
+        gc.setFill(p.trim());
+        for (int i = 0; i < 3; i++) {
+            gc.fillOval(-1, -96 + i * 11, 3, 3);
+        }
+    }
+
+    private void drawGabrielaTorso(GraphicsContext gc, Palette p, Color body) {
+        gc.setFill(p.trim());
+        gc.fillRoundRect(-30, -62, 60, 11, 3, 3);
+
+        gc.setFill(Color.web("#141014"));
+        gc.fillPolygon(new double[]{-26, -18, 16, 24},
+                new double[]{-112, -108, -108, -112}, 4);
+
+        gc.setFill(body.darker());
+        gc.fillPolygon(new double[]{-28, -13, -15, -28},
+                new double[]{-116, -116, -64, -56}, 4);
+        gc.fillPolygon(new double[]{28, 13, 15, 28},
+                new double[]{-116, -116, -64, -56}, 4);
+
+        gc.setFill(p.trim());
+        for (int i = 0; i < 4; i++) {
+            gc.fillOval(-3, -102 + i * 11, 6, 6);
+        }
+
+        gc.setFill(body);
+        gc.fillRoundRect(-30, -62, 22, 40, 8, 8);
+        gc.fillRoundRect(8, -62, 22, 40, 8, 8);
+    }
+
+    private void drawTeresaTorso(GraphicsContext gc, Palette p, Color body) {
+        gc.setFill(RED);
+        gc.fillPolygon(new double[]{-14, -2, 14},
+                new double[]{-116, -98, -116}, 3);
+        gc.setFill(p.trim());
+        gc.fillRoundRect(-36, -118, 18, 9, 4, 4);
+        gc.fillRoundRect(18, -118, 18, 9, 4, 4);
+        gc.fillRect(-2, -112, 4, 48);
+        for (int i = 0; i < 4; i++) {
+            gc.fillOval(-1, -102 + i * 11, 3, 3);
+        }
+
+        gc.setFill(Color.web("#14161C"));
+        gc.fillRect(-28, -64, 56, 11);
+        gc.setFill(p.trim());
+        gc.fillRect(-8, -64, 16, 11);
+
+        gc.setFill(body);
+        gc.fillRoundRect(-30, -60, 22, 34, 8, 8);
+        gc.fillRoundRect(8, -60, 22, 34, 8, 8);
+    }
+
+    private void drawMarceloTorso(GraphicsContext gc, Palette p, Color body) {
+        gc.setFill(Color.web("#f4f0e4"));
+        gc.fillRoundRect(-13, -114, 26, 26, 8, 8);
+        gc.setFill(p.trim());
+        gc.fillPolygon(new double[]{-5, -1, 3, 7},
+                new double[]{-115, -104, -104, -115}, 4);
+
+        gc.setFill(body.darker());
+        gc.fillPolygon(new double[]{-28, -13, -15, -28},
+                new double[]{-116, -116, -64, -56}, 4);
+        gc.fillPolygon(new double[]{28, 13, 15, 28},
+                new double[]{-116, -116, -64, -56}, 4);
+
+        gc.setFill(p.trim());
+        for (int i = 0; i < 4; i++) {
+            gc.fillOval(-3, -96 + i * 11, 6, 6);
+        }
+
+        gc.setFill(body);
+        gc.fillRoundRect(-30, -62, 23, 40, 10, 10);
+        gc.fillRoundRect(7, -62, 23, 40, 10, 10);
+    }
+
+    private void drawMelchoraTorso(GraphicsContext gc, Palette p, Color body) {
+        gc.setFill(Color.web("#EFE6D2"));
+        gc.fillRoundRect(-14, -114, 28, 44, 10, 10);
+
+        gc.setFill(p.trim());
+        for (int i = 0; i < 6; i++) {
+            gc.fillOval(-3, -104 + i * 8, 5, 5);
+        }
+
+        gc.setFill(RED);
+        gc.fillRoundRect(-30, -56, 60, 22, 8, 8);
+        gc.setFill(p.trim());
+        gc.fillRect(-30, -46, 60, 4);
+
+        gc.setFill(body);
+        gc.fillRoundRect(-30, -62, 20, 36, 8, 8);
+        gc.fillRoundRect(10, -62, 20, 36, 8, 8);
+    }
+
+    private void drawMarcelaTorso(GraphicsContext gc, Palette p, Color body) {
+        gc.setFill(Color.web("#1F3B63"));
+        gc.fillRect(-28, -116, 28, 52);
+        gc.setFill(p.torso());
+        gc.fillRect(0, -116, 28, 52);
+        gc.setFill(p.trim());
+        gc.fillRect(-2, -116, 4, 52);
+
+        gc.setFill(Color.web("#EFE6D2"));
+        gc.fillOval(-9, -108, 18, 18);
+        gc.setFill(p.trim());
+        for (int i = 0; i < 8; i++) {
+            double a = i * Math.PI / 4;
+            gc.fillOval(-1 + Math.cos(a) * 10 - 1, -99 + Math.sin(a) * 10 - 1, 3, 3);
+        }
+
+        gc.setFill(body);
+        gc.fillRoundRect(-30, -62, 23, 40, 9, 9);
+        gc.fillRoundRect(7, -62, 23, 40, 9, 9);
     }
 
     private void drawSoldierTorso(GraphicsContext gc, Palette p, boolean spanish) {
@@ -1299,6 +1543,51 @@ public class SpriteProvider {
                 gc.fillOval(-11, -161, 10, 6);
                 gc.fillOval(4, -161, 9, 6);
             }
+            case "gregorio" -> {
+                gc.setFill(p.hair());
+                gc.fillOval(-19, -161, 40, 22);
+                gc.setStroke(p.skinShadow());
+                gc.setLineWidth(1.5);
+                gc.strokeLine(2, -160, 4, -150);
+                gc.setLineWidth(1);
+            }
+            case "jacinto" -> {
+                gc.setFill(p.hair());
+                gc.fillOval(-20, -162, 42, 22);
+                gc.setFill(p.trim());
+                gc.fillRoundRect(-20, -152, 42, 6, 3, 3);
+            }
+            case "gabriela" -> {
+                gc.setFill(p.hair());
+                gc.fillOval(-20, -162, 42, 22);
+                gc.fillRoundRect(-25, -150, 10, 34, 5, 5);
+                gc.fillRoundRect(16, -150, 10, 34, 5, 5);
+            }
+            case "teresa" -> {
+                gc.setFill(p.hair());
+                gc.fillOval(-19, -162, 40, 20);
+                gc.fillOval(-27, -158, 13, 17);
+            }
+            case "marcelo" -> {
+                gc.setFill(p.hair());
+                gc.fillOval(-20, -163, 42, 18);
+                gc.setFill(p.skinShadow());
+                gc.fillOval(-2, -162, 16, 7);
+            }
+            case "melchora" -> {
+                gc.setFill(Color.web("#cfc9bf"));
+                gc.fillOval(-20, -163, 42, 22);
+                gc.fillOval(-31, -158, 17, 19);
+                gc.setFill(Color.web("#bdb6aa"));
+                gc.fillOval(-28, -156, 11, 11);
+            }
+            case "marcela" -> {
+                gc.setFill(p.hair());
+                gc.fillOval(-20, -162, 42, 22);
+                gc.fillOval(-18, -148, 36, 14);
+                gc.setFill(p.trim());
+                gc.fillOval(10, -166, 10, 10);
+            }
             case "spanish_soldier" -> {
                 gc.setFill(p.hair());
                 gc.fillOval(-19, -162, 40, 18);
@@ -1387,6 +1676,44 @@ public class SpriteProvider {
                 gc.fillRect(-26, -163, 52, 4);
                 gc.fillOval(-3, -192, 6, 6);
             }
+            case "boss_march", "boss_otis" -> {
+                gc.setFill(p.hair());
+                gc.fillOval(-19, -162, 40, 16);
+                gc.setFill(p.torso());
+                gc.fillRoundRect(-19, -176, 38, 20, 8, 8);
+                gc.setFill(Color.web("#14161C"));
+                gc.fillRoundRect(-26, -156, 52, 6, 3, 3);
+                gc.setFill(p.trim());
+                gc.fillRect(-6, -170, 12, 6);
+            }
+            case "boss_vicos" -> {
+                gc.setFill(p.hair());
+                gc.fillOval(-19, -162, 40, 18);
+                gc.setFill(p.trim());
+                gc.fillRoundRect(-20, -156, 40, 10, 4, 4);
+                gc.fillPolygon(new double[]{20, 32, 26},
+                        new double[]{-154, -148, -140}, 3);
+            }
+            case "boss_primo", "boss_blanco", "boss_augustin" -> {
+                gc.setFill(p.hair());
+                gc.fillOval(-19, -162, 40, 16);
+                gc.setFill(p.torso());
+                gc.fillPolygon(new double[]{-32, 32, 20, -20},
+                        new double[]{-158, -158, -178, -178}, 4);
+                gc.fillRect(-26, -166, 52, 8);
+                gc.setFill(p.trim());
+                gc.fillRect(-26, -160, 52, 4);
+                gc.fillOval(-5, -170, 10, 10);
+            }
+            case "boss_rodriguez" -> {
+                gc.setFill(p.hair());
+                gc.fillOval(-20, -162, 42, 20);
+                gc.setFill(Color.web("#EFE6D2"));
+                gc.fillOval(-13, -166, 28, 10);
+                gc.setFill(p.trim());
+                gc.fillRect(-2, -170, 4, 7);
+                gc.fillRect(-5, -168, 10, 4);
+            }
             case "final_boss" -> {
                 gc.setFill(p.hair());
                 gc.fillOval(-19, -162, 40, 18);
@@ -1429,6 +1756,9 @@ public class SpriteProvider {
                 gc.fillPolygon(new double[]{-5, 5, 8, 0, -8},
                         new double[]{-119, -119, -106, -101, -106}, 5);
             }
+            case "gregorio", "marcelo" -> gc.fillRoundRect(-5, -126, 17, 4, 2, 2);
+            case "jacinto", "teresa", "gabriela", "melchora", "marcela" -> {
+            }
             case "spanish_soldier" -> {
                 gc.fillRoundRect(-6, -126, 18, 4, 2, 2);
                 gc.fillPolygon(new double[]{-4, 4, 6, 0, -6},
@@ -1448,6 +1778,21 @@ public class SpriteProvider {
             }
             case "boss_magellan" -> {
                 gc.fillRoundRect(-6, -127, 18, 4, 2, 2);
+                gc.fillPolygon(new double[]{-7, 7, 12, 0, -12},
+                        new double[]{-119, -119, -100, -94, -100}, 5);
+            }
+            case "boss_march", "boss_otis", "boss_blanco", "boss_augustin" ->
+                    gc.fillRoundRect(-6, -126, 18, 4, 2, 2);
+            case "boss_vicos" -> {
+                gc.fillRoundRect(-6, -126, 18, 4, 2, 2);
+                gc.fillOval(-2, -118, 13, 6);
+            }
+            case "boss_primo" -> {
+                gc.fillOval(-9, -128, 13, 5);
+                gc.fillOval(8, -128, 13, 5);
+            }
+            case "boss_rodriguez" -> {
+                gc.fillRoundRect(-6, -126, 18, 4, 2, 2);
                 gc.fillPolygon(new double[]{-7, 7, 12, 0, -12},
                         new double[]{-119, -119, -100, -94, -100}, 5);
             }
@@ -1476,6 +1821,10 @@ public class SpriteProvider {
         boolean bossRifle = (("boss_janolino".equals(spriteId)
                 || "boss_macarthur".equals(spriteId)
                 || "boss_magellan".equals(spriteId)
+                || "boss_march".equals(spriteId)
+                || "boss_otis".equals(spriteId)
+                || "boss_primo".equals(spriteId)
+                || "boss_augustin".equals(spriteId)
                 || "final_boss".equals(spriteId))
                 && state == FighterState.SKILL)
                 || ("boss_makapagal".equals(spriteId)
@@ -1549,7 +1898,69 @@ public class SpriteProvider {
                 gc.setFill(grip);
                 gc.fillRoundRect(-10, -5, 14, 10, 3, 3);
             }
+            case "gregorio" -> {
+                gc.setFill(grip);
+                gc.fillRoundRect(-8, -8, 20, 16, 4, 4);
+                gc.setFill(blade);
+                gc.fillRect(2, -3, 34, 6);
+                gc.setFill(grip);
+                gc.fillRect(4, 3, 7, 11);
+                gc.setFill(weaponAccent);
+                gc.fillOval(31, -2, 6, 4);
+            }
+            case "jacinto", "teresa", "melchora" -> {
+                gc.setFill(blade);
+                gc.fillPolygon(
+                        new double[]{2, 34, 40, 8},
+                        new double[]{-5, -11, 5, 7}, 4);
+                gc.setFill(grip);
+                gc.fillRoundRect(-9, -5, 13, 10, 3, 3);
+                if ("melchora".equals(spriteId)) {
+                    gc.setFill(weaponAccent);
+                    for (int i = 0; i < 4; i++) {
+                        gc.fillOval(-4 + i * 4, 8, 3, 3);
+                    }
+                }
+            }
+            case "gabriela" -> {
+                gc.setFill(blade);
+                gc.fillPolygon(
+                        new double[]{4, 20, 36, 44, 30, 12},
+                        new double[]{-4, -9, -3, -9, -13, -6}, 6);
+                gc.setFill(grip);
+                gc.fillRoundRect(-9, -5, 13, 10, 3, 3);
+            }
+            case "marcelo" -> {
+                gc.setStroke(blade);
+                gc.setLineWidth(4);
+                gc.strokeLine(-6, 2, 38, -3);
+                gc.setFill(weaponAccent);
+                gc.fillOval(34, -9, 9, 9);
+            }
+            case "marcela" -> {
+                gc.setFill(blade);
+                gc.fillRect(2, -6, 36, 3);
+                gc.fillRect(2, 3, 36, 3);
+                gc.setFill(weaponAccent);
+                gc.fillOval(-9, -9, 8, 6);
+                gc.fillOval(-9, 3, 8, 6);
+            }
             case "spanish_soldier", "american_soldier" -> drawSoldierRifle(gc);
+            case "boss_vicos" -> {
+                gc.setFill(blade);
+                gc.fillPolygon(
+                        new double[]{2, 34, 40, 8},
+                        new double[]{-5, -11, 5, 7}, 4);
+                gc.setFill(grip);
+                gc.fillRoundRect(-9, -5, 13, 10, 3, 3);
+            }
+            case "boss_rodriguez" -> {
+                gc.setFill(blade);
+                gc.fillRect(-2, -16, 4, 32);
+                gc.fillRect(-10, -6, 20, 4);
+                gc.setFill(weaponAccent);
+                gc.fillOval(-3, -19, 6, 6);
+            }
             case "boss_makapagal" -> {
                 gc.setFill(METAL);
                 gc.fillPolygon(
@@ -1559,7 +1970,9 @@ public class SpriteProvider {
                 gc.fillRoundRect(-9, -5, 13, 10, 3, 3);
             }
             case "boss_polavieja", "boss_janolino", "boss_macarthur",
-                    "boss_magellan", "final_boss" -> drawSaber(gc);
+                    "boss_magellan", "boss_march", "boss_otis",
+                    "boss_primo", "boss_blanco", "boss_augustin",
+                    "final_boss" -> drawSaber(gc);
             default -> {
             }
         }

@@ -184,11 +184,19 @@ public class MainMenuScreen implements Screen {
                 new double[]{0, 160, 340, 520, 720, 980, 1280, 1280, 0},
                 new double[]{666, 638, 660, 634, 666, 626, 654, 720, 720}, 9);
 
-        drawHeroPortrait(gc, HeroData.byId("bonifacio"), 140, 672, 1.00, true);
-        drawHeroPortrait(gc, HeroData.byId("lapulapu"), 292, 672, 1.06, true);
-        drawHeroPortrait(gc, HeroData.byId("rizal"), 440, 672, 0.98, true);
-        drawHeroPortrait(gc, HeroData.byId("luna"), 840, 672, 1.02, false);
-        drawHeroPortrait(gc, HeroData.byId("mabini"), 1000, 672, 0.98, false);
+        int heroCount = HeroData.ALL.size();
+        long phase = (long) (elapsed / 3.0);
+        double[] leftX = {140, 292, 440};
+        double[] leftScale = {1.00, 1.06, 0.98};
+        double[] rightX = {840, 1000, 1152};
+        double[] rightScale = {1.02, 0.98, 1.00};
+        for (int k = 0; k < 3; k++) {
+            HeroData leftHero = HeroData.ALL.get(Math.floorMod((int) (phase + k), heroCount));
+            HeroData rightHero =
+                    HeroData.ALL.get(Math.floorMod((int) (phase + 3 + k), heroCount));
+            drawHeroPortrait(gc, leftHero, leftX[k], 672, leftScale[k], true);
+            drawHeroPortrait(gc, rightHero, rightX[k], 672, rightScale[k], false);
+        }
 
         drawTorch(gc, 58, 666);
         drawTorch(gc, 1222, 666);
@@ -232,9 +240,9 @@ public class MainMenuScreen implements Screen {
         gc.setTextAlign(TextAlignment.CENTER);
         gc.setFont(Font.font("Segoe UI", FontWeight.BOLD, 12));
         gc.setFill(Color.web("#0a0f1e", 0.7));
-        gc.fillText(hero.name().toUpperCase(), x + 1, feetY + 25);
+        gc.fillText(hero.name().toUpperCase(), x + 1, feetY + 25, 148);
         gc.setFill(accent);
-        gc.fillText(hero.name().toUpperCase(), x, feetY + 24);
+        gc.fillText(hero.name().toUpperCase(), x, feetY + 24, 148);
     }
 
     private void drawTorch(GraphicsContext gc, double x, double groundY) {

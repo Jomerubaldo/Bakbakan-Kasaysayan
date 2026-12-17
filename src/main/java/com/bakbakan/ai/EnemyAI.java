@@ -237,7 +237,7 @@ public class EnemyAI {
 
         if (distance <= attackRange() && self.tryAttack()) {
             if (self.usesProjectileBasicAttack()) {
-                skills.castRizalBook(self, player);
+                skills.castBasicRanged(self, player);
             }
             return true;
         }
@@ -286,6 +286,8 @@ public class EnemyAI {
             case "luna" -> playerState == FighterState.SKILL;
             case "mabini" -> playerState == FighterState.SKILL
                     || playerState == FighterState.SPECIAL;
+            case "gregorio", "marcelo" -> playerState == FighterState.ATTACK;
+            case "jacinto" -> playerState == FighterState.SKILL;
             default -> false;
         };
     }
@@ -305,6 +307,13 @@ public class EnemyAI {
             case "lapulapu" -> 560;
             case "luna" -> 760;
             case "mabini" -> 700;
+            case "gregorio" -> 700;
+            case "jacinto" -> 640;
+            case "gabriela" -> 300;
+            case "teresa" -> 560;
+            case "marcelo" -> 720;
+            case "melchora" -> 120;
+            case "marcela" -> 640;
             case "spanish_soldier" -> 600;
             case "american_soldier" -> 660;
             case "boss_polavieja" -> 800;
@@ -312,6 +321,13 @@ public class EnemyAI {
             case "boss_janolino" -> 760;
             case "boss_macarthur" -> 840;
             case "boss_magellan" -> 680;
+            case "boss_march" -> 760;
+            case "boss_otis" -> 840;
+            case "boss_vicos" -> 300;
+            case "boss_primo" -> 700;
+            case "boss_rodriguez" -> 700;
+            case "boss_blanco" -> 800;
+            case "boss_augustin" -> 720;
             case "final_boss" -> 780;
             default -> 620;
         };
@@ -321,12 +337,26 @@ public class EnemyAI {
         return switch (self.getSpriteId()) {
             case "bonifacio" -> 270;
             case "lapulapu" -> 600;
+            case "gregorio" -> 700;
+            case "jacinto" -> 760;
+            case "gabriela" -> 220;
+            case "teresa" -> 600;
+            case "marcelo" -> 900;
+            case "melchora" -> 220;
+            case "marcela" -> 760;
             case "spanish_soldier", "american_soldier" -> 0;
             case "boss_polavieja" -> 900;
             case "boss_makapagal" -> 900;
             case "boss_janolino" -> 290;
             case "boss_macarthur" -> 950;
             case "boss_magellan" -> 430;
+            case "boss_march" -> 780;
+            case "boss_otis" -> 900;
+            case "boss_vicos" -> 280;
+            case "boss_primo" -> 700;
+            case "boss_rodriguez" -> 760;
+            case "boss_blanco" -> 860;
+            case "boss_augustin" -> 780;
             case "final_boss" -> 900;
             default -> 900;
         };
@@ -339,6 +369,13 @@ public class EnemyAI {
             case "mabini" -> 210;
             case "bonifacio" -> 100;
             case "lapulapu" -> 120;
+            case "gregorio" -> 320;
+            case "jacinto" -> 240;
+            case "gabriela" -> 110;
+            case "teresa" -> 130;
+            case "marcelo" -> 340;
+            case "melchora" -> 110;
+            case "marcela" -> 240;
             case "spanish_soldier" -> 260;
             case "american_soldier" -> 290;
             case "boss_polavieja" -> 300;
@@ -346,6 +383,13 @@ public class EnemyAI {
             case "boss_janolino" -> 220;
             case "boss_macarthur" -> 320;
             case "boss_magellan" -> 180;
+            case "boss_march" -> 300;
+            case "boss_otis" -> 320;
+            case "boss_vicos" -> 130;
+            case "boss_primo" -> 240;
+            case "boss_rodriguez" -> 300;
+            case "boss_blanco" -> 300;
+            case "boss_augustin" -> 300;
             case "final_boss" -> 230;
             default -> 140;
         };

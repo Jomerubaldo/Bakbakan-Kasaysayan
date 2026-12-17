@@ -11,6 +11,7 @@ import com.bakbakan.ui.BackdropArt;
 import com.bakbakan.ui.PixelRenderer;
 import com.bakbakan.util.Economy;
 import com.bakbakan.util.GameConfig;
+import com.bakbakan.util.TextFit;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
@@ -105,15 +106,17 @@ public class ResultScreen implements Screen {
 
         gc.setFill(accent);
         gc.setFont(Font.font("Segoe UI", FontWeight.BOLD, 74));
-        gc.fillText(title(), GameConfig.WIDTH / 2.0, 258);
+        gc.fillText(title(), GameConfig.WIDTH / 2.0, 258, GameConfig.WIDTH - 120);
 
         gc.setFill(Color.web("#f4f6ff"));
-        gc.setFont(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 30));
-        gc.fillText(message(), GameConfig.WIDTH / 2.0, 326);
+        gc.setFont(TextFit.fit(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 30),
+                message(), GameConfig.WIDTH - 140, 18));
+        gc.fillText(message(), GameConfig.WIDTH / 2.0, 326, GameConfig.WIDTH - 140);
 
         gc.setFill(Color.web("#b9c2da"));
-        gc.setFont(Font.font("Segoe UI", FontWeight.NORMAL, 17));
-        gc.fillText(details(), GameConfig.WIDTH / 2.0, 386);
+        gc.setFont(TextFit.fit(Font.font("Segoe UI", FontWeight.NORMAL, 17),
+                details(), GameConfig.WIDTH - 140, 11));
+        gc.fillText(details(), GameConfig.WIDTH / 2.0, 386, GameConfig.WIDTH - 140);
 
         HeroData hero = session.getSelectedHero();
         if (hero != null) {
@@ -916,8 +919,9 @@ public class ResultScreen implements Screen {
                 GameConfig.WIDTH / 2.0 + 240, 464);
 
         gc.setFill(Color.web("#ffe89a"));
-        gc.setFont(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 18));
-        gc.fillText(legacyLine(hero), GameConfig.WIDTH / 2.0, 492);
+        gc.setFont(TextFit.fit(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 18),
+                legacyLine(hero), GameConfig.WIDTH - 160, 11));
+        gc.fillText(legacyLine(hero), GameConfig.WIDTH / 2.0, 492, GameConfig.WIDTH - 160);
     }
 
     private static String legacyLine(HeroData hero) {
@@ -926,6 +930,13 @@ public class ResultScreen implements Screen {
             case "bonifacio" -> "Bonifacio fell, but the cry of the Katipunan lives in the heart of the nation.";
             case "luna" -> "Luna died, but his courage lives in the heart of every Filipino.";
             case "mabini" -> "Mabini died, but his intellect and spirit live on in every generation.";
+            case "gregorio" -> "Del Pilar fell at Tirad Pass, but his sacrifice lives on in every generation.";
+            case "jacinto" -> "Jacinto died young, but the Kartilya and the Katipunan's spirit live on.";
+            case "gabriela" -> "Gabriela Silang fell at Vigan, but her courage lives on in every Filipino.";
+            case "teresa" -> "Magbanua lived on, and the Visayan Joan of Arc's courage still inspires.";
+            case "marcelo" -> "Plaridel died in exile, but his pen gave voice to a nation.";
+            case "melchora" -> "Tandang Sora endured exile, and her devotion lives on as the Mother of the Katipunan.";
+            case "marcela" -> "Agoncillo's flag still waves, stitched with the hope of a free nation.";
             default -> "Lapulapu's memory endures in the heart of the nation and the legend of Mactan.";
         };
     }

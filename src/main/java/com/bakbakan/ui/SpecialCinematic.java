@@ -579,18 +579,18 @@ public final class SpecialCinematic {
 
         gc.setFont(Font.font("Segoe UI", FontWeight.NORMAL, 18));
         gc.setFill(alpha(Color.WHITE, 0.75 * a));
-        gc.fillText(spaced(hero.name().toUpperCase()), cx, 196);
+        gc.fillText(spaced(hero.name().toUpperCase()), cx, 196, GameConfig.WIDTH - 160);
 
         gc.setFont(Font.font("Segoe UI", FontWeight.BOLD, 58));
         double y = 270;
         for (String line : lines) {
             gc.setFill(alpha(Color.BLACK, 0.55 * a));
-            gc.fillText(line, cx + 3, y + 3);
+            gc.fillText(line, cx + 3, y + 3, WIDTH - 160);
             gc.setFill(alpha(accent, a));
-            gc.fillText(line, cx, y);
+            gc.fillText(line, cx, y, WIDTH - 160);
             gc.setStroke(alpha(Color.WHITE, 0.25 * a));
             gc.setLineWidth(1.2);
-            gc.strokeText(line, cx, y);
+            gc.strokeText(line, cx, y, WIDTH - 160);
             y += 64;
         }
 
@@ -599,7 +599,7 @@ public final class SpecialCinematic {
 
         gc.setFont(Font.font("Segoe UI", FontWeight.NORMAL, 19));
         gc.setFill(alpha(Color.WHITE, 0.8 * a));
-        gc.fillText(tagline(hero.id()), cx, y + 24);
+        gc.fillText(tagline(hero.id()), cx, y + 24, WIDTH - 160);
     }
 
     private void drawLetterbox(GraphicsContext gc, Color accent, double intro, double outro) {
@@ -730,6 +730,13 @@ public final class SpecialCinematic {
             case "luna" -> new String[]{"GENERAL", "LUNA"};
             case "mabini" -> new String[]{"LIGHT OF", "REASON"};
             case "lapulapu" -> new String[]{"WAVES OF", "MACTAN"};
+            case "gregorio" -> new String[]{"TIRAD", "PASS"};
+            case "jacinto" -> new String[]{"KARTILYA", "OF FIRE"};
+            case "gabriela" -> new String[]{"ILOCOS", "RISING"};
+            case "teresa" -> new String[]{"VISAYAN", "JOAN"};
+            case "marcelo" -> new String[]{"LA", "SOLIDARIDAD"};
+            case "melchora" -> new String[]{"MOTHER OF", "THE KATIPUNAN"};
+            case "marcela" -> new String[]{"THE FIRST", "FLAG"};
             default -> new String[]{"SPECIAL", "MOVE"};
         };
     }
@@ -741,6 +748,13 @@ public final class SpecialCinematic {
             case "luna" -> "Discipline and artillery.";
             case "mabini" -> "The mind is the weapon.";
             case "lapulapu" -> "Strength of the sea and courage.";
+            case "gregorio" -> "Hold the pass to the last.";
+            case "jacinto" -> "Reason lights the revolution.";
+            case "gabriela" -> "A widow takes up the fight.";
+            case "teresa" -> "Courage rides into battle.";
+            case "marcelo" -> "Ink for a free nation.";
+            case "melchora" -> "A refuge for every rebel.";
+            case "marcela" -> "Every stitch a symbol of freedom.";
             default -> "";
         };
     }

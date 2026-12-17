@@ -3,6 +3,7 @@ package com.bakbakan.ui;
 import com.bakbakan.assets.SpriteProvider;
 import com.bakbakan.entities.HeroData;
 import com.bakbakan.util.GameConfig;
+import com.bakbakan.util.TextFit;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
@@ -169,66 +170,49 @@ public final class FinalWarningCinematic {
         gc.setFont(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 22));
         gc.fillText("FINAL ENEMY", GameConfig.WIDTH / 2.0, 404);
         gc.setFill(Color.web("#e8b4b8"));
-        gc.setFont(Font.font("Segoe UI", FontWeight.BOLD, 46));
-        gc.fillText(boss.name(), GameConfig.WIDTH / 2.0, 458);
+        gc.setFont(TextFit.fit(Font.font("Segoe UI", FontWeight.BOLD, 46),
+                boss.name(), GameConfig.WIDTH - 200, 20));
+        gc.fillText(boss.name(), GameConfig.WIDTH / 2.0, 458, GameConfig.WIDTH - 200);
     }
 
     private void drawHeroes(GraphicsContext gc) {
+        Story s = story();
+
         gc.setTextAlign(TextAlignment.CENTER);
         gc.setFill(Color.web("#f4c542"));
         gc.setFont(Font.font("Segoe UI", FontWeight.BOLD, 34));
-        gc.fillText("THE FIVE HEROES", GameConfig.WIDTH / 2.0, 142);
+        gc.fillText("THE CHOSEN HERO", GameConfig.WIDTH / 2.0, 142);
 
         gc.setFill(Color.web("#b9c2da"));
         gc.setFont(Font.font("Segoe UI", FontWeight.NORMAL, 15));
         gc.fillText("Their final days, as history recorded them.",
                 GameConfig.WIDTH / 2.0, 172);
 
-        String[][] rows = {
-                {"Jose Rizal", "December 30, 1896", "Shot at Bagumbayan"},
-                {"Andres Bonifacio", "May 10, 1897", "Shot at Maragondon"},
-                {"Antonio Luna", "June 5, 1899", "Killed at Cabanatuan"},
-                {"Apolinario Mabini", "May 13, 1903", "Died of cholera"},
-                {"Lapulapu", "April 27, 1521", "Won at Mactan"}
-        };
+        double y = 360;
+        gc.setFill(Color.web("#f4c542", 0.16));
+        gc.fillRoundRect(190, y - 118, GameConfig.WIDTH - 380, 236, 14, 14);
+        gc.setStroke(Color.web("#f4c542", 0.75));
+        gc.setLineWidth(2);
+        gc.strokeRoundRect(190, y - 118, GameConfig.WIDTH - 380, 236, 14, 14);
 
-        double top = 216;
-        double rowH = 64;
-        for (int i = 0; i < rows.length; i++) {
-            boolean chosen = hero.id().equals(switch (i) {
-                case 0 -> "rizal";
-                case 1 -> "bonifacio";
-                case 2 -> "luna";
-                case 3 -> "mabini";
-                default -> "lapulapu";
-            });
-            double y = top + i * rowH;
+        gc.setFill(Color.web("#ffe89a"));
+        gc.setFont(TextFit.fit(Font.font("Segoe UI", FontWeight.BOLD, 34),
+                s.title(), GameConfig.WIDTH - 420, 16));
+        gc.fillText(s.title(), GameConfig.WIDTH / 2.0, y - 66, GameConfig.WIDTH - 420);
 
-            gc.setFill(chosen
-                    ? Color.web("#f4c542", 0.16)
-                    : Color.web("#ffffff", 0.04));
-            gc.fillRoundRect(190, y - 32, GameConfig.WIDTH - 380, 52, 12, 12);
-            if (chosen) {
-                gc.setStroke(Color.web("#f4c542", 0.75));
-                gc.setLineWidth(2);
-                gc.strokeRoundRect(190, y - 32, GameConfig.WIDTH - 380, 52, 12, 12);
-            }
+        gc.setFill(Color.web("#f4c542"));
+        gc.setFont(TextFit.fit(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 17),
+                s.dates(), GameConfig.WIDTH - 420, 11));
+        gc.fillText(s.dates(), GameConfig.WIDTH / 2.0, y - 30, GameConfig.WIDTH - 420);
 
-            gc.setTextAlign(TextAlignment.LEFT);
-            gc.setFill(chosen ? Color.web("#ffe89a") : Color.web("#f4f6ff"));
-            gc.setFont(Font.font("Segoe UI", FontWeight.BOLD, 20));
-            gc.fillText(rows[i][0], 220, y);
+        gc.setFill(Color.web("#ff8a8a"));
+        gc.setFont(TextFit.fit(Font.font("Segoe UI", FontWeight.BOLD, 19),
+                s.cause(), GameConfig.WIDTH - 420, 11));
+        gc.fillText(s.cause(), GameConfig.WIDTH / 2.0, y + 8, GameConfig.WIDTH - 420);
 
-            gc.setTextAlign(TextAlignment.CENTER);
-            gc.setFill(chosen ? Color.web("#f4c542") : Color.web("#8f9ab8"));
-            gc.setFont(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 15));
-            gc.fillText(rows[i][1], GameConfig.WIDTH / 2.0, y);
-
-            gc.setTextAlign(TextAlignment.RIGHT);
-            gc.setFill(chosen ? Color.web("#e8e8f0") : Color.web("#b9c2da"));
-            gc.setFont(Font.font("Segoe UI", FontWeight.NORMAL, 15));
-            gc.fillText(rows[i][2], GameConfig.WIDTH - 220, y);
-        }
+        gc.setStroke(Color.web("#f4c542", 0.35));
+        gc.setLineWidth(2);
+        gc.strokeLine(360, y + 30, GameConfig.WIDTH - 360, y + 30);
     }
 
     private void drawStory(GraphicsContext gc, SpriteProvider sprites) {
@@ -236,16 +220,19 @@ public final class FinalWarningCinematic {
 
         gc.setTextAlign(TextAlignment.LEFT);
         gc.setFill(Color.web("#f4c542"));
-        gc.setFont(Font.font("Segoe UI", FontWeight.BOLD, 40));
-        gc.fillText(story().title(), 540, 150);
+        gc.setFont(TextFit.fit(Font.font("Segoe UI", FontWeight.BOLD, 40),
+                story().title(), GameConfig.WIDTH - 600, 18));
+        gc.fillText(story().title(), 540, 150, GameConfig.WIDTH - 600);
 
         gc.setFill(Color.web("#b9c2da"));
-        gc.setFont(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 16));
-        gc.fillText(story().dates(), 540, 182);
+        gc.setFont(TextFit.fit(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 16),
+                story().dates(), 600, 10));
+        gc.fillText(story().dates(), 540, 182, 600);
 
         gc.setFill(Color.web("#ff8a8a"));
-        gc.setFont(Font.font("Segoe UI", FontWeight.BOLD, 18));
-        gc.fillText(story().cause(), 540, 220);
+        gc.setFont(TextFit.fit(Font.font("Segoe UI", FontWeight.BOLD, 18),
+                story().cause(), 600, 11));
+        gc.fillText(story().cause(), 540, 220, 600);
 
         gc.setStroke(Color.web("#f4c542", 0.35));
         gc.setLineWidth(2);
@@ -375,7 +362,7 @@ public final class FinalWarningCinematic {
                             + "was already weak. He died of cholera on May 13, 1903. He "
                             + "was never defeated in battle—disease and exile overcame "
                             + "him.");
-            default -> new Story(
+            case "lapulapu" -> new Story(
                     "Lapulapu",
                     "Born before 1521 — exact date of death unknown",
                     "Won at Mactan; his final fate is unknown.",
@@ -383,6 +370,68 @@ public final class FinalWarningCinematic {
                             + "on April 27, 1521. The Spanish force was defeated and "
                             + "Magellan was killed. No record shows how Lapulapu died. "
                             + "He was never defeated by the colonizers.");
+            case "gregorio" -> new Story(
+                    "Gregorio del Pilar",
+                    "November 14, 1875 — December 2, 1899",
+                    "Killed holding Tirad Pass.",
+                    "Del Pilar led a small rear guard to hold Tirad Pass so Emilio "
+                            + "Aguinaldo could retreat. On December 2, 1899, an American "
+                            + "bullet struck him in the neck. The 'Boy General' was only "
+                            + "24, but the time he bought saved the president.");
+            case "jacinto" -> new Story(
+                    "Emilio Jacinto",
+                    "March 15, 1875 — April 16, 1899",
+                    "Died of malaria at just 23.",
+                    "The 'Brains of the Katipunan' wrote the Kartilya and edited "
+                            + "Kalayaan under the name Pingkian. He fought on through the "
+                            + "Philippine-American War and died of malaria in Laguna on "
+                            + "April 16, 1899, at only 23.");
+            case "gabriela" -> new Story(
+                    "Gabriela Silang",
+                    "March 19, 1731 — September 20, 1763",
+                    "Executed by hanging at Vigan.",
+                    "After her husband Diego Silang was assassinated in 1763, Gabriela "
+                            + "took command of the Ilocano revolt. She led fighters into "
+                            + "the mountains, was captured, and was hanged at Vigan on "
+                            + "September 20, 1763. She is remembered as La Generala.");
+            case "teresa" -> new Story(
+                    "Teresa Magbanua",
+                    "October 13, 1868 — August 1947",
+                    "Died of old age, never defeated in spirit.",
+                    "Teresa Magbanua led bolo troops on horseback to victory at Barrio "
+                            + "Yoting and Sapong Hills, then fought the Americans. She "
+                            + "aided guerrillas in World War II and died quietly in 1947, "
+                            + "the Visayan Joan of Arc.");
+            case "marcelo" -> new Story(
+                    "Marcelo H. del Pilar",
+                    "August 30, 1850 — July 4, 1896",
+                    "Died of tuberculosis in Barcelona.",
+                    "Under the pen name Plaridel, del Pilar led the Propaganda Movement "
+                            + "and founded Diariong Tagalog. Exhausted and ill, he died of "
+                            + "tuberculosis in Barcelona on July 4, 1896, months before the "
+                            + "revolution he helped inspire.");
+            case "melchora" -> new Story(
+                    "Melchora Aquino",
+                    "January 6, 1812 — March 2, 1919",
+                    "Died of old age after exile.",
+                    "Tandang Sora sheltered and fed the Katipuneros. Arrested in 1896, "
+                            + "she was exiled to Guam by Governor-General Ramon Blanco. She "
+                            + "returned in 1903 and lived to 107, remembered as the Mother "
+                            + "of the Katipunan.");
+            case "marcela" -> new Story(
+                    "Marcela Agoncillo",
+                    "June 24, 1859 — May 30, 1946",
+                    "Died of old age, her flag still flying.",
+                    "In Hong Kong exile, Marcela Agoncillo sewed the first Philippine "
+                            + "flag with her daughter and a friend. The banner was unfurled "
+                            + "at Kawit on June 12, 1898. She lived to see her country free "
+                            + "and died in 1946, the Mother of the Philippine Flag.");
+            default -> new Story(
+                    hero.name(),
+                    "A hero of the Philippine struggle",
+                    "Their memory lives on.",
+                    "This hero gave everything for the nation. Their courage and "
+                            + "sacrifice are remembered in every generation.");
         };
     }
 
